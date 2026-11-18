@@ -28,7 +28,8 @@ export async function mirrors(signal?: AbortSignal): Promise<string[]> {
 }
 
 export async function byTag(tag: string, language: string | null, hosts: string[]): Promise<Station[]> {
-  const q = new URLSearchParams({ tagList: tag, hidebroken: 'true', order: 'votes', reverse: 'true', limit: '200' });
+  // Radio Browser sends JSON uncompressed (~1.2 KB a station): filter HTTPS on the server and keep the page small.
+  const q = new URLSearchParams({ tagList: tag, hidebroken: 'true', is_https: 'true', order: 'votes', reverse: 'true', limit: '60' });
   if (language) { q.set('language', language); q.set('languageExact', 'true'); }
   for (const host of hosts) {
     try {

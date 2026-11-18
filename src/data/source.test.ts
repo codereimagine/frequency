@@ -73,3 +73,12 @@ describe('first paint never waits for the network', () => {
     expect(firstPaint(null, pack, 'jazz')).toMatchObject({ source: 'pack', stations: [{ name: 'Pack One' }] });
   });
 });
+
+describe('worldwide fill only when needed', () => {
+  it('skips the worldwide request when the language list fills the band', async () => {
+    const calls: (string | null)[] = [];
+    const twelve = Array.from({ length: 12 }, (_, i) => st(`En ${i}`));
+    await loadBand('jazz', 'english', { kv: memoryKV(), pack, search: async (_t, lang) => { calls.push(lang); return lang ? twelve : [st('World')]; } });
+    expect(calls).toEqual(['english']);
+  });
+});

@@ -1,7 +1,7 @@
 // src/data/source.ts — where a band's stations come from, and what stays on the device.
 // Startup: cachedBand() shows the last good list instantly (on device).
 // Then loadBand(): directory (mirror failover) → cached list → on-device pack.
-import { byTag, mirrors, pickBand, rankForBand, type Station } from './stations';
+import { byTag, CAP, mirrors, pickBand, rankForBand, stationKey, type Station } from './stations';
 import { packStations, type Pack } from './station-pack';
 
 /** Tiny key/value store. The app uses IndexedDB (idbKV); tests use memoryKV. */
@@ -27,8 +27,11 @@ export async function loadBand(band: string, language: string | null, deps: Deps
   const taken = deps.taken ?? new Set<string>();
   try {
     const inLang = language ? await deps.search(band, language) : [];
-    const world = await deps.search(band, null);
-    const stations = pickBand(rankForBand(inLang, band), rankForBand(world, band), taken, undefined, band);
+    let stations = pickBand(rankForBand(inLang, band), [], new Set(taken), undefined, band);
+    if (stations.length < CAP) {                       // fill from worldwide only when the language list falls short
+      const world = await deps.search(band, null);
+      stations = pickBand(rankForBand(inLang, band), rankForBand(world, band), taken, undefined, band);
+    } else stations.forEach((s) => taken.add(stationKey(s)));
     if (stations.length) {
       await deps.kv.set(listKey(band, language), stations);
       return { stations, source: 'directory' };

@@ -93,3 +93,14 @@ describe('ranking inside a band (tags are noisy)', () => {
     expect(rankForBand([st({ name: 'Holy Quran Radio', tags: 'classical' })], 'classical')).toEqual([]);
   });
 });
+
+describe('directory requests stay small (Radio Browser sends JSON uncompressed)', () => {
+  afterEach(() => vi.unstubAllGlobals());
+  it('asks the server for HTTPS stations only, 60 at a time', async () => {
+    const urls: string[] = [];
+    vi.stubGlobal('fetch', async (url: string) => { urls.push(url); return new Response('[]'); });
+    await byTag('jazz', null, ['h']);
+    expect(urls[0]).toContain('is_https=true');
+    expect(urls[0]).toContain('limit=60');
+  });
+});

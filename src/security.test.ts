@@ -10,7 +10,7 @@ describe('CSP and referrer (spec §5)', () => {
     for (const d of ['default-src', 'script-src', 'style-src', 'font-src', 'worker-src', 'manifest-src']) expect(csp[d]).toEqual(["'self'"]);
   });
   it('lets the app talk only to the station directory', () => {
-    expect(csp['connect-src']).toEqual(["'self'", 'https://all.api.radio-browser.info', 'https://*.api.radio-browser.info', 'https://somafm.com']);
+    expect(csp['connect-src']).toEqual(["'self'", 'https://all.api.radio-browser.info', 'https://*.api.radio-browser.info']);
   });
   it('plays audio from HTTPS stations only', () => expect(csp['media-src']).toEqual(['https:']));
   it('blocks plugins, base rewrites and form posts', () => {

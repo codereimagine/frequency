@@ -1,0 +1,6 @@
+# typos config: station names are other languages' real words; tests use deliberate near-miss strings.
+[files]
+extend-exclude = ["src/data/pack.json", "package-lock.json"]
+
+[default.extend-words]
+abd = "abd"   # dial.test.ts: hash of 'abd' must differ from 'abc'

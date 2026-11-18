@@ -1,7 +1,7 @@
 // src/dial/dial.ts — pure dial math, ported from the locked mock (B · Mission Control)
 import type { Rhythm } from './sets';
 
-export const SWEEP = 270;
+const SWEEP = 270;
 const C = 171; // SVG centre (viewBox 0 0 342 342)
 
 export const angleFor = (i: number, n: number): number => (n <= 1 ? 0 : -135 + (i * SWEEP) / (n - 1));

@@ -1,7 +1,7 @@
 // src/data/pack.ts — the on-device station pack: the last fallback when every directory is down
 import type { Station } from './stations';
 
-export interface PackEntry { uuid: string; name: string; url: string; codec: string; bitrate: number; language: string }
+interface PackEntry { uuid: string; name: string; url: string; codec: string; bitrate: number; language: string }
 export type Pack = Record<string, PackEntry[]>;
 
 /** Everything wrong with a pack, as readable lines. Empty = clean. */

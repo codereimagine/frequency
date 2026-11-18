@@ -5,7 +5,7 @@ import { stationKey, type Station } from '../data/stations';
 import pack from '../data/pack.json';
 import type { Band } from './sets';
 
-export type Source = BandResult['source'] | 'loading';
+type Source = BandResult['source'] | 'loading';
 export interface BandData { stations: Station[]; source: Source }
 
 const search = directorySearch();

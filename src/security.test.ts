@@ -17,5 +17,6 @@ describe('CSP and referrer (spec §5)', () => {
     for (const d of ['object-src', 'base-uri', 'form-action']) expect(csp[d]).toEqual(["'none'"]);
   });
   it('sends no referrer', () => expect(html).toMatch(/<meta name="referrer" content="no-referrer">/));
+  // nosemgrep: unknown-value-with-script-tag -- reads index.html as text to check order; nothing is rendered
   it('CSP comes before any script', () => expect(html.indexOf('Content-Security-Policy')).toBeLessThan(html.indexOf('<script')));
 });

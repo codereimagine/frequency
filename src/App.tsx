@@ -166,12 +166,15 @@ export default function App() {
 
         <div className="fq-top">
           <div className="fq-plate"><h1>FREQUENCY</h1></div>
-          <button type="button" className="fq-band" onClick={flipBand} aria-label={`Band set ${setIdx + 1} of 3`}>
-            <span className="fq-band-knob" style={{ transform: `rotate(${(setIdx - 1) * 45}deg)` }} />
+          <span className="fq-band-wrap">
+            {/* the 1·2·3 marks sit outside the button, so its accessible name is just "Band set n of 3" */}
             <svg className="fq-band-marks" width="56" height="12" viewBox="0 0 56 12" aria-hidden="true">
               {[0, 1, 2].map((k) => <text key={k} x={9 + k * 19} y="10" textAnchor="middle" className={setIdx === k ? 'on' : ''}>{k + 1}</text>)}
             </svg>
-          </button>
+            <button type="button" className="fq-band" onClick={flipBand} aria-label={`Band set ${setIdx + 1} of 3`}>
+              <span className="fq-band-knob" style={{ transform: `rotate(${(setIdx - 1) * 45}deg)` }} />
+            </button>
+          </span>
           <div className="fq-lamp">
             <span className="fq-lamp-dot" style={{ background: onAir ? '#ff3b2f' : '#4a524c', boxShadow: `0 0 8px ${onAir ? '#ff3b2f' : '#4a524c'}` }} />
             <span className="fq-lamp-word">{onAir ? 'ON AIR' : 'STANDBY'}</span>

@@ -24,11 +24,12 @@ body { display: flex; justify-content: center; align-items: flex-start; font-fam
 .fq-lamp-word { font-size: 14px; font-weight: 700; letter-spacing: 2px; color: #161917; }
 
 /* BAND switch (spec §1 3a): small chrome rotary, positions 1 · 2 · 3, touch target ≥ 44px */
-.fq-band { position: relative; width: 56px; height: 44px; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.fq-band { position: absolute; inset: 0; width: 56px; height: 44px; padding: 0; border: 0; background: transparent; cursor: pointer; }
 .fq-band-knob { position: absolute; left: 50%; top: 4px; width: 28px; height: 28px; margin-left: -14px; border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, #f4f6f7, #b9bfc3 55%, #8a9094); border: 2px solid #3c463e; box-shadow: 0 1px 2px rgba(0,0,0,.5); transition: transform .18s ease-out; }
 .fq-band-knob::after { content: ''; position: absolute; left: 50%; top: 2px; width: 3px; height: 9px; margin-left: -1.5px; border-radius: 2px; background: #161917; }
-.fq-band-marks { position: absolute; left: 0; bottom: 0; }
+.fq-band-wrap { position: relative; width: 56px; height: 44px; flex: none; }
+.fq-band-marks { position: absolute; left: 0; bottom: 0; pointer-events: none; }
 .fq-band-marks text { font-family: 'Barlow Condensed', sans-serif; font-size: 10px; font-weight: 700; fill: #3c463e; }
 .fq-band-marks text.on { fill: #161917; text-decoration: underline; }
 

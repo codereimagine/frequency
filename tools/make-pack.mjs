@@ -7,7 +7,6 @@ const CODECS = new Set(['MP3','AAC','AAC+']);
 const PER_BAND = 8;
 const UA = { 'User-Agent': 'frequency-pack-builder/0.1' };
 const key = (n) => n.toLowerCase().split('(')[0].trim().slice(0, 20);
-const isSoma = (u) => { try { const h = new URL(u).hostname; return h === 'somafm.com' || h.endsWith('.somafm.com'); } catch { return true; } };
 const tagsOf = (s) => (s.tags || '').toLowerCase().split(',').map((t) => t.trim()).filter(Boolean);
 const matches = (s, band) => tagsOf(s).some((t) => (ALIASES[band] || [band]).includes(t));
 // name words that prove a band better than a tag (tags are noisy: classical returned Quran recitation, 2026-11-18)
@@ -35,7 +34,7 @@ for (const band of SETS.flat()) {
   const tag = band === 'hiphop' ? 'hip hop' : band === 'lofi' ? 'lofi' : band;
   const q = new URLSearchParams({ tagList: tag, hidebroken: 'true', order: 'votes', reverse: 'true', limit: '300' });
   const list = await (await fetch(`https://${HOST}/json/stations/search?${q}`, { headers: UA })).json();
-  const cands = list.filter((s) => s.url_resolved.startsWith('https://') && s.lastcheckok === 1 && !s.hls && CODECS.has(s.codec) && !isSoma(s.url_resolved) && matches(s, band) && !BLOCK.test(s.name + ' ' + (s.tags || '')) && !taken.has(key(s.name)))
+  const cands = list.filter((s) => s.url_resolved.startsWith('https://') && s.lastcheckok === 1 && !s.hls && CODECS.has(s.codec) && matches(s, band) && !BLOCK.test(s.name + ' ' + (s.tags || '')) && !taken.has(key(s.name)))
     .map((s, i) => ({ s, i, r: rank(s, band) })).filter((x) => x.r < 3).sort((a, b) => a.r - b.r || a.i - b.i).map((x) => x.s);
   const picks = [];
   for (const s of cands) {

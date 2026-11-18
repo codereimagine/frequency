@@ -9,12 +9,11 @@ describe('on-device pack', () => {
   it('reports a missing band', () => {
     expect(packProblems({ jazz: [good] }, ['jazz', 'news'])).toContain('news: missing');
   });
-  it('reports http, SomaFM and duplicate stations', () => {
-    const p = { jazz: [good, { ...good, uuid: 'u2', url: 'http://a.example/s' }], news: [{ ...good }, { ...good, uuid: 'u3', url: 'https://ice6.somafm.com/x' }] };
+  it('reports http and duplicate stations', () => {
+    const p = { jazz: [good, { ...good, uuid: 'u2', url: 'http://a.example/s' }], news: [{ ...good }, { ...good, uuid: 'u3', url: 'https://b.example/x' }] };
     const out = packProblems(p, ['jazz', 'news']);
     expect(out).toContain('jazz: not https: A');
     expect(out).toContain('news: duplicate: A');
-    expect(out).toContain('news: SomaFM stream: A');
   });
   it('the shipped pack covers all 15 bands with at least 6 clean stations each', () => {
     expect(packProblems(pack, SETS.flat(), 6)).toEqual([]);

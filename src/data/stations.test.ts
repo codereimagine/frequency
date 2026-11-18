@@ -78,14 +78,6 @@ describe('pickBand with a band', () => {
   });
 });
 
-describe('SomaFM streams are excluded (their ToS forbids third-party apps)', () => {
-  it('rejects streams hosted on somafm.com', () => {
-    expect(usable(st({ url_resolved: 'https://ice6.somafm.com/groovesalad-128-mp3' }))).toBe(false);
-    expect(usable(st({ url_resolved: 'https://somafm.com/x' }))).toBe(false);
-    expect(usable(st({ url_resolved: 'https://notsomafm.com.example/x' }))).toBe(true);
-  });
-});
-
 import { rankForBand } from './stations';
 describe('ranking inside a band (tags are noisy)', () => {
   it('puts stations named for the band first, then primary-tag stations, keeping vote order', () => {

@@ -39,8 +39,14 @@ export async function byTag(tag: string, language: string | null, hosts: string[
   throw new Error('all mirrors failed'); // caller falls back: SomaFM → on-device pack
 }
 
+/** SomaFM's terms forbid third-party apps from using their streams (read 2026-11-18). */
+const excludedHost = (url: string): boolean => {
+  try { const h = new URL(url).hostname; return h === 'somafm.com' || h.endsWith('.somafm.com'); }
+  catch { return true; }
+};
+
 export const usable = (s: Station): boolean =>
-  s.url_resolved.startsWith('https://') && s.lastcheckok === 1 && !s.hls && CODECS.has(s.codec);
+  s.url_resolved.startsWith('https://') && s.lastcheckok === 1 && !s.hls && CODECS.has(s.codec) && !excludedHost(s.url_resolved);
 
 export const bitrateOf = (s: Station): number => (s.bitrate > 0 ? s.bitrate : 128);
 

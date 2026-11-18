@@ -1,7 +1,7 @@
 // src/data/source.ts — where a band's stations come from, and what stays on the device.
 // Startup: cachedBand() shows the last good list instantly (on device).
 // Then loadBand(): directory (mirror failover) → cached list → on-device pack.
-import { byTag, mirrors, pickBand, type Station } from './stations';
+import { byTag, mirrors, pickBand, rankForBand, type Station } from './stations';
 import { packStations, type Pack } from './station-pack';
 
 /** Tiny key/value store. The app uses IndexedDB (idbKV); tests use memoryKV. */
@@ -28,7 +28,7 @@ export async function loadBand(band: string, language: string | null, deps: Deps
   try {
     const inLang = language ? await deps.search(band, language) : [];
     const world = await deps.search(band, null);
-    const stations = pickBand(inLang, world, taken, undefined, band);
+    const stations = pickBand(rankForBand(inLang, band), rankForBand(world, band), taken, undefined, band);
     if (stations.length) {
       await deps.kv.set(listKey(band, language), stations);
       return { stations, source: 'directory' };
@@ -79,4 +79,9 @@ export function idbKV(dbName = 'frequency'): KV {
   const run = <T>(mode: IDBTransactionMode, fn: (s: IDBObjectStore) => IDBRequest<T>) =>
     db.then((d) => new Promise<T>((res, rej) => { const q = fn(d.transaction('kv', mode).objectStore('kv')); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); }));
   return { get: (k) => run('readonly', (s) => s.get(k)), set: async (k, v) => { await run('readwrite', (s) => s.put(v, k)); } };
+}
+
+/** What the dial shows before the directory answers: the device's last good list, else the on-device pack. */
+export function firstPaint(cached: Station[] | null, pack: Pack, band: string): BandResult {
+  return cached ? { stations: cached, source: 'cache' } : { stations: packStations(pack, band), source: 'pack' };
 }

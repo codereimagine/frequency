@@ -50,7 +50,8 @@ export const usable = (s: Station): boolean =>
 
 export const bitrateOf = (s: Station): number => (s.bitrate > 0 ? s.bitrate : 128);
 
-const key = (s: Station): string => s.name.toLowerCase().split('(')[0].trim().slice(0, 20);
+export const stationKey = (s: Station): string => s.name.toLowerCase().split("(")[0].trim().slice(0, 20);
+const key = stationKey;
 
 /** Fill one band: language picks first, then worldwide, one entry per station, no station in two bands. */
 export function pickBand(inLanguage: Station[], worldwide: Station[], taken: Set<string>, cap = CAP, band?: string): Station[] {
@@ -75,4 +76,28 @@ export function matchesBand(s: Station, band: string): boolean {
   const tags = (s.tags ?? '').toLowerCase().split(',').map((t) => t.trim()).filter(Boolean);
   const names = ALIASES[band] ?? [band];
   return tags.some((t) => names.includes(t));
+}
+
+// Name words that prove a band better than a tag does (tags are noisy: "classical" returned Quran recitation, 2026-11-18).
+const NAME_WORDS: Record<string, string[]> = {
+  jazz: ['jazz'], news: ['news', 'info', 'nachrichten', 'noticias'], classical: ['classic', 'klassik', 'classique', 'clásica', 'symphon', 'opera', 'baroque'],
+  ambient: ['ambient', 'chill', 'nature', 'drone', 'space'], talk: ['talk', 'comedy', 'speech', 'parole'], rock: ['rock', 'metal', 'indie', 'alternative'],
+  pop: ['pop', 'hits', 'top 40'], hiphop: ['hip hop', 'hip-hop', 'hiphop', 'rap', 'urban'], country: ['country', 'americana', 'bluegrass', 'nashville'],
+  electronic: ['dance', 'techno', 'trance', 'house', 'electro', 'edm'], soul: ['soul', 'funk', 'motown', 'r&b'], reggae: ['reggae', 'dub', 'ska', 'dancehall'],
+  latin: ['latin', 'latino', 'salsa', 'tropical', 'bachata', 'reggaeton', 'cumbia'], blues: ['blues'], lofi: ['lofi', 'lo-fi', 'lo fi'],
+};
+const BLOCK = /quran|qur'an|القرآن|القارئ|تراتيل|recitation|sermon|erotic/i;
+
+/** Order a band's candidates: named for the band first, then band as a primary tag (first 3 of ≤ 8 tags); vote order kept inside each rank. */
+export function rankForBand(list: Station[], band: string): Station[] {
+  const words = NAME_WORDS[band] ?? [band];
+  const names = ALIASES[band] ?? [band];
+  const score = (s: Station) => {
+    const tags = (s.tags ?? '').toLowerCase().split(',').map((t) => t.trim()).filter(Boolean);
+    const named = words.some((w) => s.name.toLowerCase().includes(w));
+    const primary = tags.slice(0, 3).some((t) => names.includes(t)) && tags.length <= 8;
+    return (named ? 0 : 2) + (primary ? 0 : 1);
+  };
+  return list.filter((s) => !BLOCK.test(`${s.name} ${s.tags ?? ''}`))
+    .map((s, i) => ({ s, i, r: score(s) })).sort((a, b) => a.r - b.r || a.i - b.i).map((x) => x.s);
 }

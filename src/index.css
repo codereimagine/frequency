@@ -1,111 +1,67 @@
-:root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+/* frequency — design B · Mission Control (spec §1–§2). Fonts self-hosted (@fontsource), no Google request. */
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #1a0f08; min-height: 100vh; }
+body { display: flex; justify-content: center; align-items: flex-start; font-family: 'Barlow Condensed', sans-serif; -webkit-tap-highlight-color: transparent; }
+#root { width: 100%; display: flex; justify-content: center; }
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+.fq-cabinet {
+  width: min(390px, 100%); min-height: min(844px, 100dvh); padding: 14px; border-radius: 28px; display: flex; flex-direction: column;
+  background-color: #2a180e;
+  background-image: repeating-linear-gradient(90deg, rgba(255,235,200,.035) 0 1px, transparent 1px 7px), repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 2px, transparent 2px 9px);
 }
+@media (max-width: 420px) { .fq-cabinet { border-radius: 0; min-height: 100dvh; } }
+.fq-hammer { background-image: radial-gradient(rgba(0,0,0,.10) 1px, transparent 1.6px), radial-gradient(rgba(255,255,255,.08) 1px, transparent 1.6px); background-size: 7px 7px, 7px 7px; background-position: 0 0, 3px 3px; }
+.fq-console { flex: 1; position: relative; display: flex; flex-direction: column; gap: 12px; padding: 16px 14px 14px; border-radius: 16px; background-color: #7f8c80; border: 4px solid #d9dde0; box-shadow: 0 0 0 2px #6f7477, inset 0 0 0 2px #3c463e; }
+.fq-screw { position: absolute; width: 8px; height: 8px; border-radius: 50%; background: #cfd5cc; border: 1px solid #3c463e; }
+.fq-screw.tl { left: 6px; top: 6px; } .fq-screw.tr { right: 6px; top: 6px; } .fq-screw.bl { left: 6px; bottom: 6px; } .fq-screw.br { right: 6px; bottom: 6px; }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
+.fq-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 0 2px; }
+.fq-plate { padding: 2px 12px; background: #161917; border-radius: 3px; }
+.fq-plate h1 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: 8px; color: #f3ecd8; }
+.fq-lamp { display: flex; align-items: center; gap: 6px; }
+.fq-lamp-dot { width: 11px; height: 11px; border-radius: 50%; border: 1px solid #161917; }
+.fq-lamp-word { font-size: 14px; font-weight: 700; letter-spacing: 2px; color: #161917; }
 
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
-}
+/* BAND switch (spec §1 3a): small chrome rotary, positions 1 · 2 · 3, touch target ≥ 44px */
+.fq-band { position: relative; width: 56px; height: 44px; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.fq-band-knob { position: absolute; left: 50%; top: 4px; width: 28px; height: 28px; margin-left: -14px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f4f6f7, #b9bfc3 55%, #8a9094); border: 2px solid #3c463e; box-shadow: 0 1px 2px rgba(0,0,0,.5); transition: transform .18s ease-out; }
+.fq-band-knob::after { content: ''; position: absolute; left: 50%; top: 2px; width: 3px; height: 9px; margin-left: -1.5px; border-radius: 2px; background: #161917; }
+.fq-band-marks { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; padding: 0 6px; font-size: 10px; font-weight: 700; color: #3c463e; }
+.fq-band-marks i { font-style: normal; } .fq-band-marks i.on { color: #161917; text-decoration: underline; }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-}
+.fq-scale { position: relative; padding: 10px 12px 8px; border-radius: 10px; background: #050605; border: 5px solid #161917; overflow: hidden; }
+.fq-row { position: relative; height: 33px; }
+.fq-nums { display: flex; justify-content: space-between; padding: 0 2px 0 52px; font-family: 'VT323', monospace; font-size: 19px; line-height: 20px; }
+.fq-rule { position: absolute; left: 52px; right: 2px; top: 22px; height: 2px; }
+.fq-bandname { position: absolute; left: 0; top: 4px; font-size: 12px; font-weight: 700; letter-spacing: 1px; }
+.fq-bandname.long { font-size: 11px; letter-spacing: 0; }
+.fq-needle { position: absolute; top: 4px; bottom: 34px; width: 3px; margin-left: -1px; background: #ff3b2f; box-shadow: 0 0 6px #ff3b2f, 0 0 16px #ff3b2f; transition: left .12s linear; }
+.fq-readout { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-top: 4px; padding-top: 6px; border-top: 1px solid #1e2420; font-family: 'VT323', monospace; }
+.fq-station { font-size: 22px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.fq-status { font-size: 17px; color: #9aa59c; white-space: nowrap; }
 
-body {
-  margin: 0;
-}
+.fq-knob { position: relative; width: 290px; height: 290px; align-self: center; flex: none; }
+.fq-abs { position: absolute; inset: 0; }
+.fq-nopoint { pointer-events: none; }
+.fq-dial { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; touch-action: none; cursor: grab; }
+.fq-dial:active { cursor: grabbing; }
+.fq-moon { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 118px; height: 118px; }
+.fq-keys { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 6px; }
+.fq-btn { border-radius: 6px; border: 3px solid #161917; color: #161917; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0; cursor: pointer; font-family: inherit; font-weight: 700; letter-spacing: 1px; }
+.fq-play { width: 52px; height: 52px; font-size: 11px; }
+.fq-next { width: 44px; height: 44px; font-size: 10px; background: #f3ecd8; }
+.fq-btn:focus-visible, .fq-dial:focus-visible, .fq-band:focus-visible { outline: 3px solid #ffb347; outline-offset: 4px; }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
+.fq-meters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.fq-meter { display: flex; flex-direction: column; align-items: center; padding: 5px 6px 3px; border-radius: 4px; background: #161917; }
+.fq-meter span { font-size: 12px; font-weight: 700; letter-spacing: 2px; color: #f3ecd8; }
+.fq-meter line { transition: transform .25s ease-out; }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
-}
+.fq-grille { flex: 1; min-height: 28px; position: relative; border-radius: 8px; border: 3px solid #d9dde0; box-shadow: inset 0 0 10px rgba(0,0,0,.6); display: flex; flex-direction: column; justify-content: space-evenly; padding: 0 10px;
+  background-color: #3b2a18; background-image: repeating-linear-gradient(45deg, rgba(214,178,98,.38) 0 1px, transparent 1px 4px), repeating-linear-gradient(-45deg, rgba(214,178,98,.38) 0 1px, transparent 1px 4px); }
+.fq-grille span { height: 3px; border-radius: 2px; background: #d9dde0; opacity: .85; }
+.fq-footer { display: flex; justify-content: space-between; align-items: center; padding: 7px 12px; border-radius: 4px; background: #161917; font-size: 13px; font-weight: 700; letter-spacing: 2px; color: #cfd5cc; }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
-}
+@media (prefers-reduced-motion: reduce) { .fq-needle, .fq-band-knob, .fq-meter line { transition: none; } }

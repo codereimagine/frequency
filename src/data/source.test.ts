@@ -65,3 +65,11 @@ describe('startup reads the device first', () => {
     expect(await cachedBand(kv, 'news', 'english')).toBeNull();
   });
 });
+
+import { firstPaint } from './source';
+describe('first paint never waits for the network', () => {
+  it('shows the cached list, else the on-device pack, while the directory loads', () => {
+    expect(firstPaint([st('Saved')], pack, 'jazz')).toMatchObject({ source: 'cache', stations: [{ name: 'Saved' }] });
+    expect(firstPaint(null, pack, 'jazz')).toMatchObject({ source: 'pack', stations: [{ name: 'Pack One' }] });
+  });
+});

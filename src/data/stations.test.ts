@@ -85,3 +85,19 @@ describe('SomaFM streams are excluded (their ToS forbids third-party apps)', () 
     expect(usable(st({ url_resolved: 'https://notsomafm.com.example/x' }))).toBe(true);
   });
 });
+
+import { rankForBand } from './stations';
+describe('ranking inside a band (tags are noisy)', () => {
+  it('puts stations named for the band first, then primary-tag stations, keeping vote order', () => {
+    const list = [
+      st({ name: "181.FM - Kickin' Country", tags: 'country,classic rock,rock,80s,90s,oldies,pop,hits,usa' }),
+      st({ name: 'Rock Antenne', tags: 'rock,hard rock' }),
+      st({ name: 'Best Hits', tags: 'pop,rock' }),
+      st({ name: 'Metal Rock Radio', tags: 'metal' }),
+    ];
+    expect(rankForBand(list, 'rock').map((s) => s.name)).toEqual(['Rock Antenne', 'Metal Rock Radio', 'Best Hits', "181.FM - Kickin' Country"]);
+  });
+  it('drops recitation and adult streams from every band', () => {
+    expect(rankForBand([st({ name: 'Holy Quran Radio', tags: 'classical' })], 'classical')).toEqual([]);
+  });
+});

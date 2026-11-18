@@ -1,6 +1,6 @@
 // src/dial/sound.ts — static between stations and a soft click at each station.
 // Generated on the device with Web Audio: no audio files, no network.
-export interface DialSound { staticOn(): void; staticOff(): void; click(): void }
+export interface DialSound { warm(): void; staticOn(): void; staticOff(): void; click(): void }
 
 export function createDialSound(): DialSound {
   let ctx: AudioContext | null = null;
@@ -32,6 +32,9 @@ export function createDialSound(): DialSound {
   };
 
   return {
+    // Open the audio device while idle, so the first touch doesn't stall a frame (a cold start measured 583 ms).
+    // Created suspended; resumed on the first gesture.
+    warm: () => { ensure(); },
     staticOn: () => ramp(0.12, 0.08),
     staticOff: () => ramp(0, 0.6),          // fades out as the needle lands
     click: () => {

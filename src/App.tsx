@@ -52,6 +52,13 @@ export default function App() {
   useEffect(() => { void kv().get('bandSet').then((v) => { if (typeof v === 'number' && v >= 0 && v < 3) setSetIdx(v); }).catch(() => {}); }, []);
   useEffect(() => { void kv().get('favourites').then((v) => setFavCount(Array.isArray(v) ? v.length : 0)).catch(() => {}); }, []);
 
+  // open the audio device while idle, not on the first touch
+  useEffect(() => {
+    const ric = (window as unknown as { requestIdleCallback?: (f: () => void) => number }).requestIdleCallback;
+    const id = ric ? ric(() => sound.warm()) : window.setTimeout(() => sound.warm(), 1500);
+    return () => { const cic = (window as unknown as { cancelIdleCallback?: (n: number) => void }).cancelIdleCallback; if (ric && cic) cic(id); else clearTimeout(id); };
+  }, []);
+
   // signature animation: ~14 fps on requestAnimationFrame, paused when hidden or reduced motion
   useEffect(() => {
     if (reducedMotion()) return;
@@ -161,7 +168,9 @@ export default function App() {
           <div className="fq-plate"><h1>FREQUENCY</h1></div>
           <button type="button" className="fq-band" onClick={flipBand} aria-label={`Band set ${setIdx + 1} of 3`}>
             <span className="fq-band-knob" style={{ transform: `rotate(${(setIdx - 1) * 45}deg)` }} />
-            <span className="fq-band-marks" aria-hidden="true"><i className={setIdx === 0 ? 'on' : ''}>1</i><i className={setIdx === 1 ? 'on' : ''}>2</i><i className={setIdx === 2 ? 'on' : ''}>3</i></span>
+            <svg className="fq-band-marks" width="56" height="12" viewBox="0 0 56 12" aria-hidden="true">
+              {[0, 1, 2].map((k) => <text key={k} x={9 + k * 19} y="10" textAnchor="middle" className={setIdx === k ? 'on' : ''}>{k + 1}</text>)}
+            </svg>
           </button>
           <div className="fq-lamp">
             <span className="fq-lamp-dot" style={{ background: onAir ? '#ff3b2f' : '#4a524c', boxShadow: `0 0 8px ${onAir ? '#ff3b2f' : '#4a524c'}` }} />

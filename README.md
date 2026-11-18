@@ -1,32 +1,16 @@
-# React + TypeScript + Vite
+# frequency
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+An open-source internet radio from codereimagine that plays like a 1969 set: a neon slide-rule scale, a big round tuning knob with the Moon at its centre, and a BAND switch over three sets of five genres.
 
-Currently, two official plugins are available:
+Stations come from the free, community-run [Radio Browser](https://www.radio-browser.info/) directory, with an on-device station pack as the fallback. Favourites and settings stay on your device: no account, no analytics, no tracking.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+**Status:** in development, not released.
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm ci
+npm test          # unit tests
+npm run build     # type-check + production build
+npx vite preview  # try it locally
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Licensed under the Apache License 2.0. Built with Claude Code.

@@ -6,8 +6,23 @@ import { createDialSound } from './dial/sound';
 import { kv, useBands } from './dial/useBands';
 import { phoneLanguage } from './data/source';
 import type { Station } from './data/stations';
+import { createEngine, type EngineState } from './audio/engine';
+import { bindMediaSession, type MediaSessionLike } from './audio/media';
 
 const sound = createDialSound();
+const audioEl = typeof Audio === 'function' ? new Audio() : null;
+if (audioEl) audioEl.preload = 'none';
+// The engine and lock-screen controls live outside React; the dial plugs its handlers in here.
+const dial = { skip: () => {}, setPlaying: (_on: boolean) => {}, setState: (_s: EngineState) => {} };
+const engine = audioEl && createEngine(
+  { audio: audioEl, staticOn: sound.staticOn, staticOff: sound.staticOff },
+  { onSkip: () => dial.skip(), onState: (s) => dial.setState(s) },
+);
+const media = bindMediaSession(
+  typeof navigator !== 'undefined' ? (navigator as unknown as { mediaSession?: MediaSessionLike }).mediaSession : undefined,
+  typeof MediaMetadata === 'function' ? MediaMetadata : undefined,
+  { play: () => dial.setPlaying(true), pause: () => dial.setPlaying(false), next: () => dial.skip() },
+);
 /** Deterministic jitter for the static look (changes with each animation tick, not on every render). */
 const noise = (t: number, k: number) => (hash32(`${t}:${k}`) % 1000) / 1000 - 0.5;
 const reducedMotion = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -79,6 +94,44 @@ export default function App() {
     sound.staticOff();
   }, [n]);
 
+  // ── the audio engine (P3): the dial drives one audio element ──
+  const [engineState, setEngineState] = useState<EngineState>('idle');
+  const [online, setOnline] = useState(() => typeof navigator === 'undefined' || navigator.onLine !== false);
+  useEffect(() => {
+    dial.skip = () => snapTo((idx + 1) % n);
+    dial.setPlaying = setPlaying;
+    dial.setState = setEngineState;
+  }, [snapTo, idx, n]);
+  useEffect(() => {
+    const on = () => setOnline(true); const off = () => setOnline(false);
+    addEventListener('online', on); addEventListener('offline', off);
+    return () => { removeEventListener('online', on); removeEventListener('offline', off); };
+  }, []);
+  useEffect(() => { void kv().get('volume').then((v) => { if (typeof v === 'number') engine?.setVolume(v); }).catch(() => {}); }, []);
+
+  // when the directory's list replaces the on-device one, keep the playing station under the needle
+  // (adjusted during render, so the engine never hears the wrong station)
+  const sig = channels.map((c) => c.stationuuid).join();
+  const [prevSig, setPrevSig] = useState(sig);
+  if (sig !== prevSig) {
+    setPrevSig(sig);
+    const cur = playing && !tuning ? engine?.current() : null;
+    const j = cur ? channels.findIndex((c) => c.stationuuid === cur) : -1;
+    if (j >= 0 && j !== idx) setRot(-angleFor(j, n));
+  }
+
+  const key0 = station?.stationuuid; const url0 = station?.url_resolved;
+  useEffect(() => {
+    if (!engine) return;
+    if (playing && !tuning && key0 && url0 && online) engine.play({ key: key0, url: url0 });
+    else if (!playing || !online) engine.pause();
+  }, [playing, tuning, key0, url0, online]);
+
+  const name0 = station?.name;
+  useEffect(() => {
+    if (name0) media.show({ station: name0, band: band.label, playing });
+  }, [name0, band.label, playing]);
+
   // a soft click each time the pointer crosses a station
   useEffect(() => {
     if (tuning && idx !== lastIdx.current) sound.click();
@@ -145,7 +198,8 @@ export default function App() {
   const onAir = playing && !tuning && !!station;
   const kbps = station ? (station.bitrate > 0 ? station.bitrate : 128) : 128;
   const loading = bands.every((b) => b.source === 'loading');
-  const status = tuning ? 'TUNING' : !station ? (loading ? 'SEARCHING' : 'NO SIGNAL') : playing ? `ON AIR ${kbps}K` : 'HOLD';
+  const status = tuning ? 'TUNING' : !station ? (loading ? 'SEARCHING' : 'NO SIGNAL')
+    : playing ? (!online ? 'NO SIGNAL' : engineState === 'connecting' ? 'CONNECTING' : `ON AIR ${kbps}K`) : 'HOLD';
   const name = tuning ? 'static . . .' : station ? station.name : loading ? 'searching . . .' : 'no signal';
   const needlePos = ch.of > 1 ? ch.pos / (ch.of - 1) : 0;
 

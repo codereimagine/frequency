@@ -22,4 +22,14 @@ describe('on-device pack', () => {
     const s = packStations({ jazz: [good] }, 'jazz')[0];
     expect(s).toMatchObject({ stationuuid: 'u1', name: 'A', url_resolved: 'https://a.example/s', lastcheckok: 1, hls: 0, tags: 'jazz' });
   });
+  it('carries where a station is (country, state, coordinates) for the footer scroller', () => {
+    const s = packStations({ jazz: [{ ...good, cc: 'GB', state: 'London', lat: 51.5, lng: -0.12 }] }, 'jazz')[0];
+    expect(s).toMatchObject({ countrycode: 'GB', state: 'London', geo_lat: 51.5, geo_long: -0.12 });
+    const bare = packStations({ jazz: [good] }, 'jazz')[0];
+    expect(bare).toMatchObject({ countrycode: '', state: '', geo_lat: null, geo_long: null });
+  });
+  it('the shipped pack knows the country of nearly every station', () => {
+    const all = Object.values(pack).flat() as { cc?: string }[];
+    expect(all.filter((s) => s.cc).length / all.length).toBeGreaterThan(0.95);
+  });
 });

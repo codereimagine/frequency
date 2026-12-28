@@ -1,7 +1,7 @@
 // src/data/pack.ts — the on-device station pack: the last fallback when every directory is down
 import type { Station } from './stations';
 
-interface PackEntry { uuid: string; name: string; url: string; codec: string; bitrate: number; language: string }
+interface PackEntry { uuid: string; name: string; url: string; codec: string; bitrate: number; language: string; cc?: string; state?: string; lat?: number; lng?: number }
 export type Pack = Record<string, PackEntry[]>;
 
 /** Everything wrong with a pack, as readable lines. Empty = clean. */
@@ -26,5 +26,6 @@ export function packStations(pack: Pack, band: string): Station[] {
   return (pack[band] ?? []).map((s) => ({
     stationuuid: s.uuid, name: s.name, url_resolved: s.url, codec: s.codec, bitrate: s.bitrate,
     lastcheckok: 1, hls: 0, language: s.language, votes: 0, tags: band,
+    countrycode: s.cc ?? '', state: s.state ?? '', geo_lat: s.lat ?? null, geo_long: s.lng ?? null,
   }));
 }

@@ -3,6 +3,7 @@ export interface Station {
   stationuuid: string; name: string; url_resolved: string; codec: string;
   bitrate: number; lastcheckok: number; hls: number; language: string; votes: number;
   tags?: string;
+  countrycode?: string; state?: string; geo_lat?: number | null; geo_long?: number | null;   // where it is (footer scroller)
 }
 
 export const SETS = [

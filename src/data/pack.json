@@ -6,7 +6,11 @@
       "url": "https://0n-smoothjazz.radionetz.de/0n-smoothjazz.aac",
       "codec": "AAC+",
       "bitrate": 64,
-      "language": "german"
+      "language": "german",
+      "cc": "DE",
+      "state": "Bayern",
+      "lat": 50.31,
+      "lng": 11.92
     },
     {
       "uuid": "ef07dbb2-1176-4b09-bb87-9e841300c3cf",
@@ -14,7 +18,9 @@
       "url": "https://radio4.vip-radios.fm:18060/stream-128kmp3-SmoothJazzLounge",
       "codec": "MP3",
       "bitrate": 128,
-      "language": "american english,english"
+      "language": "american english,english",
+      "cc": "BR",
+      "state": "São Paulo"
     },
     {
       "uuid": "c5bc6ba3-5adf-4bb6-8982-82d53a682799",
@@ -22,7 +28,9 @@
       "url": "https://jazz-wr17.ice.infomaniak.ch/jazz-wr17-128.mp3",
       "codec": "MP3",
       "bitrate": 128,
-      "language": "french"
+      "language": "french",
+      "cc": "FR",
+      "state": ""
     },
     {
       "uuid": "53241c38-4a74-4beb-9514-1033913d1ede",
@@ -30,7 +38,11 @@
       "url": "https://bcast.vigormultimedia.com:48888/sjcompl320mp3",
       "codec": "MP3",
       "bitrate": 320,
-      "language": "english"
+      "language": "english",
+      "cc": "PL",
+      "state": "Pomorskie",
+      "lat": 54.47,
+      "lng": 17.03
     },
     {
       "uuid": "6001126f-dc0c-44ae-b4d6-d77808f63a87",
@@ -38,7 +50,9 @@
       "url": "https://radio.musorok.org/listen/jazzy/jazzy.mp3",
       "codec": "MP3",
       "bitrate": 128,
-      "language": "hungarian"
+      "language": "hungarian",
+      "cc": "HU",
+      "state": ""
     },
     {
       "uuid": "3487079b-91b1-4fb8-b315-c4150e705b7a",
@@ -46,7 +60,9 @@
       "url": "https://ais-sa8.cdnstream1.com/3629_128.mp3",
       "codec": "MP3",
       "bitrate": 128,
-      "language": "english"
+      "language": "english",
+      "cc": "US",
+      "state": "New Jersey"
     },
     {
       "uuid": "c7d6315c-3bcd-40f6-a1b5-4bc1c8efecee",
@@ -54,7 +70,9 @@
       "url": "https://servidor32-3.brlogic.com:8230/live",
       "codec": "MP3",
       "bitrate": 128,
-      "language": "brazilian portuguese"
+      "language": "brazilian portuguese",
+      "cc": "BR",
+      "state": ""
     },
     {
       "uuid": "d7339299-f364-11e8-a471-52543be04c81",
@@ -62,7 +80,11 @@
       "url": "https://0n-jazz.radionetz.de/0n-jazz.mp3",
       "codec": "MP3",
       "bitrate": 128,
-      "language": "german"
+      "language": "german",
+      "cc": "DE",
+      "state": "Bayern",
+      "lat": 50.31,
+      "lng": 11.92
     }
   ],
   "news": [
@@ -72,7 +94,9 @@
       "url": "https://live.amperwave.net/direct/foxnewsradio-foxnewsradioaac-imc?source=fnr.web",
       "codec": "AAC+",
       "bitrate": 64,
-      "language": "american english"
+      "language": "american english",
+      "cc": "US",
+      "state": ""
     },
     {
       "uuid": "69bc7084-523c-11ea-be63-52543be04c81",
@@ -80,7 +104,9 @@
       "url": "https://shoutcast.ccma.cat/ccma/catalunyainformacioHD.mp3",
       "codec": "AAC",
       "bitrate": 56,
-      "language": "catalan"
+      "language": "catalan",
+      "cc": "ES",
+      "state": "Catalunya [Cataluña]"
     },
     {
       "uuid": "5d6b5573-d661-477a-82fc-1d0d03799679",
@@ -88,7 +114,9 @@
       "url": "https://d131.rndfnk.com/star/crtve/rne5/main/mp3/128/stream.mp3?aggregator=tunein&cid=01GEP4MW5CAHPYP1EXHVKWFJ8W&sid=2OeE42hivuba6dTGvjnMGjKByQe&token=cdczXcnimVx4AY4iamqYbTMdu3cK7oBxmS2UQN9cWc0&tvf=pdPcDBxuVxdkMTMxLnJuZGZuay5jb20",
       "codec": "MP3",
       "bitrate": 128,
-      "language": "castellano. español,español internacional,spanish"
+      "language": "castellano. español,español internacional,spanish",
+      "cc": "ES",
+      "state": ""
     },
     {
       "uuid": "8e32c763-b926-4e57-9b8f-d60f1c5b48e3",
@@ -96,7 +124,9 @@
       "url": "https://media-ssl.musicradio.com/LBCNewsUK",
       "codec": "AAC",
       "bitrate": 48,
-      "language": "english"
+      "language": "english",
+      "cc": "GB",
+      "state": ""
     },
     {
       "uuid": "b3a2b935-fa76-4086-9db3-22da3bb1ee9c",
@@ -104,7 +134,9 @@
       "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/BANDNEWSFM_SPAAC_SC",
       "codec": "AAC+",
       "bitrate": 64,
-      "language": "portuguese"
+      "language": "portuguese",
+      "cc": "BR",
+      "state": "São Paulo"
     },
     {
       "uuid": "1653b791-7005-4e95-be20-4e7b626a4a20",
@@ -112,7 +144,11 @@
       "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/NOVA_SKYNEWSAAC.aac",
       "codec": "AAC+",
       "bitrate": 64,
-      "language": "english"
+      "language": "english",
+      "cc": "AU",
+      "state": "New South Wales",
+      "lat": -33.94,
+      "lng": 151.03
     },
     {
       "uuid": "395c7b09-6311-44d2-9593-61185e2c6b7a",
@@ -120,7 +156,11 @@
       "url": "https://edge.audioxi.com/NT",
       "codec": "MP3",
       "bitrate": 128,
-      "language": "english"
+      "language": "english",
+      "cc": "IE",
+      "state": "",
+      "lat": 52.98,
+      "lng": -7.49
     },
     {
       "uuid": "a481fed1-b46b-44da-9f9b-cc5c4820189b",
@@ -128,7 +168,9 @@
       "url": "https://replaynewsar.ice.infomaniak.ch/replaynewsar-128.mp3",
       "codec": "MP3",
       "bitrate": 128,
-      "language": "arabic"
+      "language": "arabic",
+      "cc": "SA",
+      "state": "Ar Riyāḑ"
     }
   ],
   "classical": [
@@ -138,7 +180,9 @@
       "url": "https://live.streams.klassikradio.de/klassikradio-deutschland/stream/mp3",
       "codec": "MP3",
       "bitrate": 128,
-      "language": "german"
+      "language": "german",
+      "cc": "DE",
+      "state": ""
     },
     {
       "uuid": "29010f42-faef-4a9e-b15c-3ad1613b45cb",
@@ -146,7 +190,9 @@
       "url": "https://dispatcher.rndfnk.com/br/brklassik/live/mp3/high",
       "codec": "MP3",
       "bitrate": 256,
-      "language": "german"
+      "language": "german",
+      "cc": "DE",
+      "state": "Bayern"
     },
     {
       "uuid": "820d9afb-91c1-4c8d-bd93-e858741059b9",
@@ -154,7 +200,9 @@
       "url": "https://chambermusic.stream.publicradio.org/chambermusic.mp3",
       "codec": "MP3",
       "bitrate": 128,
-      "language": ""
+      "language": "",
+      "cc": "US",
+      "state": "Minnesota"
     },
     {
       "uuid": "f37ed4e9-b930-4ff3-a7c6-a44a96c5877e",
@@ -162,7 +210,9 @@
       "url": "https://streaming.exclusive.radio/uber/easyclassical/icecast.audio",
       "codec": "MP3",
       "bitrate": 128,
-      "language": "english"
+      "language": "english",
+      "cc": "AE",
+      "state": ""
     },
     {
       "uuid": "2babf29a-811c-4a51-93c3-9f3531ef2e97",
@@ -170,7 +220,9 @@
       "url": "https://media-ice.musicradio.com/ClassicFMCalmMP3",
       "codec": "MP3",
       "bitrate": 128,
-      "language": "english"
+      "language": "english",
+      "cc": "GB",
+      "state": ""
     },
     {
       "uuid": "209340db-4929-11e8-b1b0-52543be04c81",
@@ -178,7 +230,9 @@
       "url": "https://stream.srg-ssr.ch/m/rsc_fr/mp3_128",
       "codec": "MP3",
       "bitrate": 128,
-      "language": ""
+      "language": "",
+      "cc": "CH",
+      "state": ""
     },
     {
       "uuid": "67a91981-4654-4d8e-9534-a970d4d60c3c",
@@ -186,7 +240,9 @@
       "url": "https://drive.uber.radio/uber/crstrauss/icecast.audio",
       "codec": "MP3",
       "bitrate": 128,
-      "language": "english"
+      "language": "english",
+      "cc": "AE",
+      "state": ""
     }
   ],
   "ambient": [
@@ -196,7 +252,11 @@
       "url": "https://0n-chillout.radionetz.de/0n-chillout.aac",
       "codec": "AAC+",
       "bitrate": 64,
-      "language": "german"
+      "language": "german",
+      "cc": "DE",
+      "state": "Bayern",
+      "lat": 50.31,
+      "lng": 11.92
     },
     {
       "uuid": "4dad0ae3-720a-434e-b350-7186e4c5ea6f",
@@ -204,7 +264,9 @@
       "url": "https://purenature-mynoise.radioca.st/stream",
       "codec": "MP3",
       "bitrate": 160,
-      "language": "english"
+      "language": "english",
+      "cc": "BE",
+      "state": ""
     },
     {
       "uuid": "1e8ba89b-7dcd-4d62-a20d-073739df672d",
@@ -212,7 +274,9 @@
       "url": "https://stream.epic-lounge.com/chillout-lounge?ref=radiobrowser",
       "codec": "MP3",
       "bitrate": 192,
-      "language": "english,german"
+      "language": "english,german",
+      "cc": "DE",
+      "state": "Nordrhein-Westfalen"
     },
     {
       "uuid": "98c90ccb-3a90-11e9-9b4e-52543be04c81",
@@ -220,7 +284,11 @@
       "url": "https://1a-chillout.radionetz.de/1a-chillout.mp3",
       "codec": "MP3",
       "bitrate": 128,
-      "language": "german"
+      "language": "german",
+      "cc": "DE",
+      "state": "Bayern",
+      "lat": 50.31,
+      "lng": 11.92
     },
     {
       "uuid": "2f02a25d-9b5d-4c3e-abb7-c43be64ca8d7",
@@ -228,7 +296,9 @@
       "url": "https://stream.drugradio.ru:8020/stream128",
       "codec": "MP3",
       "bitrate": 128,
-      "language": "english"
+      "language": "english",
+      "cc": "RU",
+      "state": "Moskva"
     },
     {
       "uuid": "7fe75026-1deb-11ea-a955-52543be04c81",
@@ -236,7 +306,9 @@
       "url": "https://www.radioking.com/play/the-river-of-calm/88075",
       "codec": "MP3",
       "bitrate": 192,
-      "language": "english"
+      "language": "english",
+      "cc": "",
+      "state": ""
     },
     {
       "uuid": "8932595e-2fd5-4ba9-b1e9-de0c933152df",
@@ -244,7 +316,9 @@
       "url": "https://dfm-dfmchill.hostingradio.ru/dfmchill96.aacp",
       "codec": "AAC+",
       "bitrate": 96,
-      "language": "russian"
+      "language": "russian",
+      "cc": "RU",
+      "state": ""
     },
     {
       "uuid": "4a2aca23-f665-4d84-b1e4-d1d92c359050",
@@ -262,7 +336,9 @@
       "url": "https://ic2326.c1261.fastserv.com/rm128",
       "codec": "MP3",
       "bitrate": 128,
-      "language": "faroese,iranian,persian"
+      "language": "faroese,iranian,persian",
+      "cc": "IR",
+      "state": ""
     },
     {
       "uuid": "9638b168-0601-11e8-ae97-52543be04c81",
@@ -270,7 +346,9 @@
       "url": "https://listen.181fm.com/181-comedy_128k.mp3",
       "codec": "MP3",
       "bitrate": 128,
-      "language": "english"
+      "language": "english",
+      "cc": "US",
+      "state": "Virginia"
     },
     {
       "uuid": "9f7f0c70-d7e6-4d8f-a56b-ad2bf0f2f4c0",
@@ -278,7 +356,9 @@
       "url": "https://stream.revma.ihrhls.com/zc2197",
       "codec": "AAC",
       "bitrate": 128,
-      "language": "english"
+      "language": "english",
+      "cc": "US",
+      "state": "Texas"
     },
     {
       "uuid": "b2e362d0-b8e0-11e9-acb2-52543be04c81",
@@ -286,7 +366,9 @@
       "url": "https://westradio.cz/radio/8010/radio.mp3",
       "codec": "MP3",
       "bitrate": 128,
-      "language": "czech"
+      "language": "czech",
+      "cc": "CZ",
+      "state": ""
     },
     {
       "uuid": "29a68b7f-f573-4b19-b3ba-cdbb0979e348",
@@ -294,7 +376,11 @@
       "url": "https://icecast-vgtrk.cdnvideo.ru/vestifm_aac_32kbps",
       "codec": "AAC+",
       "bitrate": 32,
-      "language": "russian"
+      "language": "russian",
+      "cc": "RU",
+      "state": "Moskva",
+      "lat": 55.79,
+      "lng": 37.58
     },
     {
       "uuid": "3a386176-7b44-46eb-9461-75fc96121c99",
@@ -302,7 +388,11 @@
       "url": "https://kpradio.hostingradio.ru:8000/64",
       "codec": "MP3",
       "bitrate": 128,
-      "language": "russian"
+      "language": "russian",
+      "cc": "RU",
+      "state": "Moskva",
+      "lat": 55.81,
+      "lng": 37.59
     },
     {
       "uuid": "39094c88-fc5d-4628-b5e7-5884b58ba8a5",
@@ -310,7 +400,11 @@
       "url": "https://icecast-zvezda.mediacdn.ru/radio/zvezda/zvezda_128",
       "codec": "MP3",
       "bitrate": 128,
-      "language": "russian,язык: русский"
+      "language": "russian,язык: русский",
+      "cc": "RU",
+      "state": "Moskva",
+      "lat": 55.75,
+      "lng": 37.61
     },
     {
       "uuid": "2e9d860d-017a-4edf-81c2-e81804749a4b",
@@ -318,7 +412,9 @@
       "url": "https://icecast.ithost.it/retesport.ogg",
       "codec": "AAC+",
       "bitrate": 48,
-      "language": "italian"
+      "language": "italian",
+      "cc": "IT",
+      "state": ""
     }
   ],
   "rock": [
@@ -328,7 +424,9 @@
       "url": "https://kathy.torontocast.com:2800/;",
       "codec": "MP3",
       "bitrate": 128,
-      "language": "english"
+      "language": "english",
+      "cc": "US",
+      "state": ""
     },
     {
       "uuid": "208c966b-0df4-4939-943f-1ac7bfe9d2ee",
@@ -336,7 +434,11 @@
       "url": "https://edge02.cdn.bitflip.ee:8888/rck?_i=5f5ab186",
       "codec": "MP3",
       "bitrate": 320,
-      "language": ""
+      "language": "",
+      "cc": "EE",
+      "state": "",
+      "lat": 59.43,
+      "lng": 24.75
     },
     {
       "uuid": "2262381e-c794-4953-bb74-b8acac9f2d4a",
@@ -344,7 +446,9 @@
       "url": "https://radiostream.pl/tuba8-1.mp3?cache=1650763965",
       "codec": "MP3",
       "bitrate": 128,
-      "language": "polish"
+      "language": "polish",
+      "cc": "PL",
+      "state": ""
     },
     {
       "uuid": "dad0436b-f31e-436a-b819-dd28670d4d3a",
@@ -352,7 +456,9 @@
       "url": "https://mp3channels.webradio.rockantenne.de/heavy-metal",
       "codec": "MP3",
       "bitrate": 128,
-      "language": ""
+      "language": "",
+      "cc": "DE",
+      "state": ""
     },
     {
       "uuid": "c240655a-c086-49d7-a0c6-a1baf886c99f",
@@ -360,7 +466,9 @@
       "url": "https://oxygenmusic.hu:8443/oxygenclassicrock",
       "codec": "MP3",
       "bitrate": 320,
-      "language": ""
+      "language": "",
+      "cc": "HU",
+      "state": ""
     },
     {
       "uuid": "3e92ef01-c09f-47d0-bf22-a0cd1326d7ab",
@@ -368,7 +476,9 @@
       "url": "https://bestofrockfm.stream.vip/acdc/mp3-256/bestofrock.fm/",
       "codec": "MP3",
       "bitrate": 128,
-      "language": "german"
+      "language": "german",
+      "cc": "DE",
+      "state": ""
     },
     {
       "uuid": "960cfee5-0601-11e8-ae97-52543be04c81",
@@ -376,7 +486,11 @@
       "url": "https://listen.christianrock.net/stream/11/",
       "codec": "AAC",
       "bitrate": 128,
-      "language": "english"
+      "language": "english",
+      "cc": "US",
+      "state": "Missouri",
+      "lat": 37.21,
+      "lng": -93.29
     },
     {
       "uuid": "9189bb75-e1f7-475c-b837-564a172cb178",
@@ -384,7 +498,9 @@
       "url": "https://bigrradio.cdnstream1.com/5212_128",
       "codec": "MP3",
       "bitrate": 128,
-      "language": ""
+      "language": "",
+      "cc": "US",
+      "state": ""
     }
   ],
   "pop": [
@@ -394,7 +510,9 @@
       "url": "https://media-ssl.musicradio.com/Heart80sMP3",
       "codec": "MP3",
       "bitrate": 128,
-      "language": "english"
+      "language": "english",
+      "cc": "GB",
+      "state": ""
     },
     {
       "uuid": "f2d01650-b84f-4d85-aa3f-4c085bf211ff",
@@ -402,7 +520,9 @@
       "url": "https://radio12.pro-fhi.net/listen/whmnrlow/stream",
       "codec": "MP3",
       "bitrate": 192,
-      "language": "french"
+      "language": "french",
+      "cc": "DZ",
+      "state": "Alger"
     },
     {
       "uuid": "fa76f16f-dc31-11e9-a8ba-52543be04c81",
@@ -410,7 +530,9 @@
       "url": "https://media-ssl.musicradio.com/HeartDanceMP3",
       "codec": "MP3",
       "bitrate": 128,
-      "language": "english"
+      "language": "english",
+      "cc": "GB",
+      "state": ""
     },
     {
       "uuid": "52bb00fe-dc31-11e9-a8ba-52543be04c81",
@@ -418,7 +540,9 @@
       "url": "https://media-ssl.musicradio.com/Heart90sMP3",
       "codec": "MP3",
       "bitrate": 128,
-      "language": "english"
+      "language": "english",
+      "cc": "GB",
+      "state": ""
     },
     {
       "uuid": "7a72aa80-3902-4d73-a548-db81ac780240",
@@ -426,7 +550,9 @@
       "url": "https://antares.dribbcast.com/proxy/kpop?mp=/s",
       "codec": "MP3",
       "bitrate": 192,
-      "language": "korean"
+      "language": "korean",
+      "cc": "KR",
+      "state": ""
     },
     {
       "uuid": "dbdae111-2ceb-48e8-aa6b-cc544c57d043",
@@ -434,7 +560,9 @@
       "url": "https://stream.rfm.fr/rfm-wr10.aac",
       "codec": "AAC+",
       "bitrate": 128,
-      "language": "french"
+      "language": "french",
+      "cc": "FR",
+      "state": ""
     },
     {
       "uuid": "9612358a-0601-11e8-ae97-52543be04c81",
@@ -442,7 +570,9 @@
       "url": "https://listen.181fm.com/181-power_128k.mp3",
       "codec": "MP3",
       "bitrate": 128,
-      "language": "english"
+      "language": "english",
+      "cc": "US",
+      "state": "Virginia"
     },
     {
       "uuid": "e94afa1a-0f96-4a57-8b97-112bb5cd348d",
@@ -450,7 +580,11 @@
       "url": "https://breakz-2012-high.rautemusik.fm/?ref=radiobrowser-akthits",
       "codec": "MP3",
       "bitrate": 192,
-      "language": "english,german"
+      "language": "english,german",
+      "cc": "DE",
+      "state": "",
+      "lat": 51.21,
+      "lng": 6.81
     }
   ],
   "hiphop": [
@@ -460,7 +594,9 @@
       "url": "https://ice64.securenetsystems.net/LFTM",
       "codec": "AAC+",
       "bitrate": 32,
-      "language": "english"
+      "language": "english",
+      "cc": "US",
+      "state": ""
     },
     {
       "uuid": "25bf9ae3-16f1-4ffa-8651-b67e1ba22d64",
@@ -468,7 +604,9 @@
       "url": "https://radio.dominiserver.com/proxy/topurbano?mp=/stream",
       "codec": "MP3",
       "bitrate": 128,
-      "language": "español internacional"
+      "language": "español internacional",
+      "cc": "DO",
+      "state": "Santo Domingo"
     },
     {
       "uuid": "91b5dd59-96fe-4591-92d2-adff16e67203",
@@ -476,7 +614,11 @@
       "url": "https://play10.tikast.com/proxy/colurbana?mp=/stream",
       "codec": "AAC",
       "bitrate": 128,
-      "language": "spanish"
+      "language": "spanish",
+      "cc": "CO",
+      "state": "Caldas",
+      "lat": 5.05,
+      "lng": -75.51
     },
     {
       "uuid": "723f72f5-de5e-42bf-af0f-bd2740cdcd33",
@@ -484,7 +626,9 @@
       "url": "https://wdr-1live-hiphoprnb.icecast.wdr.de/wdr/1live/hiphoprnb/mp3/128/stream.mp3",
       "codec": "MP3",
       "bitrate": 128,
-      "language": "german"
+      "language": "german",
+      "cc": "DE",
+      "state": ""
     },
     {
       "uuid": "c839ca40-f36e-11e8-a471-52543be04c81",
@@ -492,7 +636,11 @@
       "url": "https://1a-deutschrap.radionetz.de/1a-deutschrap.mp3",
       "codec": "MP3",
       "bitrate": 128,
-      "language": "german"
+      "language": "german",
+      "cc": "DE",
+      "state": "Bayern",
+      "lat": 50.31,
+      "lng": 11.92
     },
     {
       "uuid": "c6e6f4b9-dfb7-423c-b416-12d2c34b81a2",
@@ -500,7 +648,11 @@
       "url": "https://sensihiphop.radioca.st/stream",
       "codec": "MP3",
       "bitrate": 192,
-      "language": "english"
+      "language": "english",
+      "cc": "US",
+      "state": "California",
+      "lat": 34.03,
+      "lng": -118.32
     },
     {
       "uuid": "81b58325-bf9f-11e9-8502-52543be04c81",
@@ -508,7 +660,11 @@
       "url": "https://0n-deutschrap.radionetz.de/0n-deutschrap.aac",
       "codec": "AAC+",
       "bitrate": 64,
-      "language": "german"
+      "language": "german",
+      "cc": "DE",
+      "state": "Bayern",
+      "lat": 50.31,
+      "lng": 11.92
     },
     {
       "uuid": "5c6e31af-a4f7-4550-aee4-82a3966c27ad",
@@ -516,7 +672,9 @@
       "url": "https://urbanfm.ro:8777/live",
       "codec": "AAC+",
       "bitrate": 64,
-      "language": "romanian"
+      "language": "romanian",
+      "cc": "RO",
+      "state": "București"
     }
   ],
   "country": [
@@ -526,7 +684,9 @@
       "url": "https://listen.181fm.com/181-kickincountry_128k.mp3",
       "codec": "MP3",
       "bitrate": 128,
-      "language": "english"
+      "language": "english",
+      "cc": "US",
+      "state": "Virginia"
     },
     {
       "uuid": "9638a3a5-0601-11e8-ae97-52543be04c81",
@@ -534,7 +694,9 @@
       "url": "https://listen.181fm.com/181-90scountry_128k.mp3",
       "codec": "MP3",
       "bitrate": 128,
-      "language": "english"
+      "language": "english",
+      "cc": "US",
+      "state": "Virginia"
     },
     {
       "uuid": "e0b93c7b-8d6e-11ea-8564-52543be04c81",
@@ -542,7 +704,9 @@
       "url": "https://ais-sa2.cdnstream1.com/1976_128.mp3",
       "codec": "AAC",
       "bitrate": 128,
-      "language": "english"
+      "language": "english",
+      "cc": "",
+      "state": ""
     },
     {
       "uuid": "5dd6437a-3a93-11e9-9b4e-52543be04c81",
@@ -550,7 +714,11 @@
       "url": "https://0n-country.radionetz.de/0n-country.mp3",
       "codec": "MP3",
       "bitrate": 128,
-      "language": "german"
+      "language": "german",
+      "cc": "DE",
+      "state": "Bayern",
+      "lat": 50.31,
+      "lng": 11.92
     },
     {
       "uuid": "d8e81685-d2e6-4794-adb5-7278f6b25695",
@@ -558,7 +726,9 @@
       "url": "https://ais-sa1.streamon.fm/7246_48k.aac",
       "codec": "AAC+",
       "bitrate": 48,
-      "language": "english"
+      "language": "english",
+      "cc": "US",
+      "state": "Nebraska"
     },
     {
       "uuid": "22cb8a0b-ac40-479d-a823-fabc83961618",
@@ -566,7 +736,9 @@
       "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/WGNEAAC.aac",
       "codec": "AAC+",
       "bitrate": 64,
-      "language": "english"
+      "language": "english",
+      "cc": "US",
+      "state": "Florida"
     },
     {
       "uuid": "66a56e8f-8050-4025-9dc7-23d42b869234",
@@ -574,7 +746,11 @@
       "url": "https://p10.p4groupaudio.com/P10_AH",
       "codec": "AAC",
       "bitrate": 192,
-      "language": "norwegian"
+      "language": "norwegian",
+      "cc": "NO",
+      "state": "Innlandet",
+      "lat": 61.12,
+      "lng": 10.46
     }
   ],
   "electronic": [
@@ -584,7 +760,11 @@
       "url": "https://secure.live-streams.nl/main",
       "codec": "MP3",
       "bitrate": 256,
-      "language": "belarusian,dutch,english"
+      "language": "belarusian,dutch,english",
+      "cc": "NL",
+      "state": "Burgenland",
+      "lat": 52,
+      "lng": 4.16
     },
     {
       "uuid": "d847db37-5f89-48a5-be32-b10e5406f0e6",
@@ -592,7 +772,9 @@
       "url": "https://stream.mixadance.fm/mixadance",
       "codec": "MP3",
       "bitrate": 192,
-      "language": ""
+      "language": "",
+      "cc": "RU",
+      "state": ""
     },
     {
       "uuid": "cc0fdbe3-a2fb-4f0a-b67d-b47acd6354c7",
@@ -600,7 +782,11 @@
       "url": "https://stream.technolovers.fm/deep-house?ref=radiobrowser",
       "codec": "MP3",
       "bitrate": 192,
-      "language": "english,german"
+      "language": "english,german",
+      "cc": "DE",
+      "state": "Nordrhein-Westfalen",
+      "lat": 50.68,
+      "lng": 8.61
     },
     {
       "uuid": "6058ff93-ee55-407e-9221-c6ad07fd2531",
@@ -608,7 +794,9 @@
       "url": "https://listener3.mp3.tb-group.fm/tb.mp3",
       "codec": "MP3",
       "bitrate": 192,
-      "language": ""
+      "language": "",
+      "cc": "DE",
+      "state": ""
     },
     {
       "uuid": "2c21d6a9-8cf2-4d26-a4bb-712352e918db",
@@ -616,7 +804,9 @@
       "url": "https://lux-radio.com:8015/stream",
       "codec": "MP3",
       "bitrate": 128,
-      "language": ""
+      "language": "",
+      "cc": "KZ",
+      "state": ""
     },
     {
       "uuid": "2100610c-13c2-4536-879f-6a88ccb07dc8",
@@ -624,7 +814,9 @@
       "url": "https://stream.technolovers.fm/techno?ref=radiobrowser",
       "codec": "MP3",
       "bitrate": 192,
-      "language": "english,german"
+      "language": "english,german",
+      "cc": "DE",
+      "state": "Nordrhein-Westfalen"
     },
     {
       "uuid": "0bfc545c-1927-4402-aee1-b7128d4ea161",
@@ -632,7 +824,9 @@
       "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/LOS40_DANCE.mp3",
       "codec": "MP3",
       "bitrate": 128,
-      "language": ""
+      "language": "",
+      "cc": "ES",
+      "state": ""
     },
     {
       "uuid": "95912a6e-9de0-4b3b-b120-c9988d70d4a8",
@@ -640,7 +834,9 @@
       "url": "https://stream.radio.co/sae989fe39/listen",
       "codec": "MP3",
       "bitrate": 192,
-      "language": ""
+      "language": "",
+      "cc": "US",
+      "state": ""
     }
   ],
   "soul": [
@@ -650,7 +846,9 @@
       "url": "https://listen.181fm.com/181-soul_128k.mp3",
       "codec": "MP3",
       "bitrate": 128,
-      "language": "english"
+      "language": "english",
+      "cc": "US",
+      "state": "Virginia"
     },
     {
       "uuid": "b0082c76-dc7d-48f1-b0ee-fca28d3ad6bb",
@@ -658,7 +856,9 @@
       "url": "https://mediagw.e-tiger.net/stream/zc25",
       "codec": "MP3",
       "bitrate": 128,
-      "language": ""
+      "language": "",
+      "cc": "HU",
+      "state": ""
     },
     {
       "uuid": "951ebca8-80cf-4047-a2b4-3a5d403ed3ae",
@@ -666,7 +866,9 @@
       "url": "https://listen.soulradio.us/us",
       "codec": "AAC+",
       "bitrate": 195,
-      "language": "english"
+      "language": "english",
+      "cc": "US",
+      "state": "District of Columbia"
     },
     {
       "uuid": "e7b856e2-911c-41c4-86e6-1bb15741be21",
@@ -674,7 +876,9 @@
       "url": "https://22323.live.streamtheworld.com/SOULRADIOAAC_SC",
       "codec": "AAC+",
       "bitrate": 96,
-      "language": "dutch"
+      "language": "dutch",
+      "cc": "NL",
+      "state": ""
     },
     {
       "uuid": "fc1d4165-28ef-465e-96e9-77f0b24b5361",
@@ -682,7 +886,11 @@
       "url": "https://broadcast.miami/proxy/motown?mp=/stream/;",
       "codec": "MP3",
       "bitrate": 320,
-      "language": "english"
+      "language": "english",
+      "cc": "US",
+      "state": "Florida",
+      "lat": 25.78,
+      "lng": -80.28
     },
     {
       "uuid": "9034682c-5121-11e8-a4d1-52543be04c81",
@@ -690,7 +898,9 @@
       "url": "https://s-09.wefunkradio.com:8443/wefunk64.mp3",
       "codec": "MP3",
       "bitrate": 64,
-      "language": "english"
+      "language": "english",
+      "cc": "CA",
+      "state": ""
     },
     {
       "uuid": "e392aeac-2fb8-4f34-9543-6f4c8209d3a7",
@@ -698,7 +908,11 @@
       "url": "https://s2.radio.co/s22ae5a8a6/listen",
       "codec": "AAC",
       "bitrate": 320,
-      "language": "english"
+      "language": "english",
+      "cc": "GB",
+      "state": "",
+      "lat": 55.1,
+      "lng": -2.94
     }
   ],
   "reggae": [
@@ -708,7 +922,9 @@
       "url": "https://listen.181fm.com/181-reggae_128k.mp3",
       "codec": "MP3",
       "bitrate": 128,
-      "language": "english"
+      "language": "english",
+      "cc": "US",
+      "state": "Virginia"
     },
     {
       "uuid": "f48ce4f1-3f31-11e8-b74d-52543be04c81",
@@ -716,7 +932,9 @@
       "url": "https://listen.radioking.com/radio/50473/stream/87415",
       "codec": "MP3",
       "bitrate": 128,
-      "language": ""
+      "language": "",
+      "cc": "FR",
+      "state": ""
     },
     {
       "uuid": "cef8689a-a858-4400-aaaf-f6e57a633836",
@@ -724,7 +942,9 @@
       "url": "https://casthttps.suaradionanet.net/13805/stream",
       "codec": "AAC",
       "bitrate": 128,
-      "language": ""
+      "language": "",
+      "cc": "BR",
+      "state": ""
     },
     {
       "uuid": "c1ca7ee1-2534-4188-ae4d-be40836b59b0",
@@ -732,7 +952,9 @@
       "url": "https://mountainreggaeradio.stream.laut.fm/mountainreggaeradio",
       "codec": "MP3",
       "bitrate": 128,
-      "language": "german"
+      "language": "german",
+      "cc": "AT",
+      "state": "Tirol"
     },
     {
       "uuid": "bf16cbc0-164f-4736-bc61-0ffa1c988f47",
@@ -740,7 +962,9 @@
       "url": "https://ouifmganja.ice.infomaniak.ch/ouifmganja-128.mp3",
       "codec": "MP3",
       "bitrate": 128,
-      "language": "french"
+      "language": "french",
+      "cc": "FR",
+      "state": ""
     },
     {
       "uuid": "96188fad-0601-11e8-ae97-52543be04c81",
@@ -748,7 +972,9 @@
       "url": "https://radios.rtbf.be/wr-eventradio-128.mp3",
       "codec": "MP3",
       "bitrate": 128,
-      "language": "french"
+      "language": "french",
+      "cc": "BE",
+      "state": ""
     },
     {
       "uuid": "102688e0-b28b-4970-ae38-084f0cd31db5",
@@ -756,7 +982,9 @@
       "url": "https://live.radioart.com/fRoots_reggae.mp3",
       "codec": "MP3",
       "bitrate": 96,
-      "language": "english"
+      "language": "english",
+      "cc": "GR",
+      "state": ""
     },
     {
       "uuid": "188577fe-af05-4d1d-b02e-ce992005372c",
@@ -764,7 +992,11 @@
       "url": "https://0n-reggae.radionetz.de/0n-reggae.mp3",
       "codec": "MP3",
       "bitrate": 128,
-      "language": "german"
+      "language": "german",
+      "cc": "DE",
+      "state": "Bayern",
+      "lat": 50.31,
+      "lng": 11.92
     }
   ],
   "latin": [
@@ -774,7 +1006,9 @@
       "url": "https://stream-107.zeno.fm/esgo1lafgtstv?zs=o1G7UIERS3Gdtn2B7Jdt7Q",
       "codec": "MP3",
       "bitrate": 128,
-      "language": "spanish"
+      "language": "spanish",
+      "cc": "DO",
+      "state": "Santiago"
     },
     {
       "uuid": "a149f4b4-db63-4c6b-ab20-b6f9296d0eb6",
@@ -782,7 +1016,11 @@
       "url": "https://play.global.audio/citylatin.aac",
       "codec": "AAC",
       "bitrate": 48,
-      "language": "bulgarian"
+      "language": "bulgarian",
+      "cc": "BG",
+      "state": "Sofia (stolitsa)",
+      "lat": 42.7,
+      "lng": 23.32
     },
     {
       "uuid": "f973f695-a7e7-4073-b501-23138fd6d0ce",
@@ -790,7 +1028,9 @@
       "url": "https://live.radioart.com/fRomantic_latin.mp3",
       "codec": "MP3",
       "bitrate": 96,
-      "language": "english"
+      "language": "english",
+      "cc": "GR",
+      "state": ""
     },
     {
       "uuid": "a33fe6ce-4f02-4b43-9c50-6db6a3ad693a",
@@ -798,7 +1038,9 @@
       "url": "https://salsa-high.rautemusik.fm/?ref=radiobrowser",
       "codec": "MP3",
       "bitrate": 192,
-      "language": "english,german"
+      "language": "english,german",
+      "cc": "DE",
+      "state": "Nordrhein-Westfalen"
     },
     {
       "uuid": "dcb88753-7da0-4edf-bc4f-032a9f9d4972",
@@ -806,7 +1048,11 @@
       "url": "https://stream.0nlineradio.com/latin?ref=radiobrowser",
       "codec": "MP3",
       "bitrate": 192,
-      "language": "english,german"
+      "language": "english,german",
+      "cc": "DE",
+      "state": "Nordrhein-Westfalen",
+      "lat": 51.03,
+      "lng": 8.32
     },
     {
       "uuid": "ba71845c-3ceb-4278-9bb7-7b2e3cc6bc41",
@@ -814,7 +1060,11 @@
       "url": "https://stream.flaixfm.cat/icecast",
       "codec": "AAC",
       "bitrate": 125,
-      "language": "catalan"
+      "language": "catalan",
+      "cc": "ES",
+      "state": "",
+      "lat": 41.39,
+      "lng": 2.16
     }
   ],
   "blues": [
@@ -824,7 +1074,9 @@
       "url": "https://samcloud.spacial.com/api/listen?sid=93462&m=sc&rid=168006",
       "codec": "MP3",
       "bitrate": 192,
-      "language": ""
+      "language": "",
+      "cc": "NL",
+      "state": ""
     },
     {
       "uuid": "fc792aad-1dec-4a91-94a1-3c5d1d183d30",
@@ -832,7 +1084,9 @@
       "url": "https://mc-blues.hostingradio.ru/blues96.aacp",
       "codec": "AAC+",
       "bitrate": 96,
-      "language": "russian"
+      "language": "russian",
+      "cc": "RU",
+      "state": ""
     },
     {
       "uuid": "676c4b02-c87c-4332-86f8-161370736772",
@@ -840,7 +1094,9 @@
       "url": "https://live.radioart.com/fAcoustic_blues.mp3",
       "codec": "MP3",
       "bitrate": 96,
-      "language": ""
+      "language": "",
+      "cc": "US",
+      "state": ""
     },
     {
       "uuid": "7e96f2c6-4012-4a70-bc2b-b27c95541bbb",
@@ -848,7 +1104,11 @@
       "url": "https://0n-blues.radionetz.de/0n-blues.mp3",
       "codec": "MP3",
       "bitrate": 128,
-      "language": "german"
+      "language": "german",
+      "cc": "DE",
+      "state": "Bayern",
+      "lat": 50.31,
+      "lng": 11.92
     },
     {
       "uuid": "9872dc1a-363b-4675-817a-afc30ecc4183",
@@ -856,7 +1116,9 @@
       "url": "https://jazzblues.ice.infomaniak.ch/jazzblues-high.mp3",
       "codec": "MP3",
       "bitrate": 128,
-      "language": "french"
+      "language": "french",
+      "cc": "FR",
+      "state": ""
     },
     {
       "uuid": "1b052a9b-a642-4b14-8a5d-f9f2b4d3a175",
@@ -864,7 +1126,9 @@
       "url": "https://live.rockfm.ro/blues",
       "codec": "AAC",
       "bitrate": 80,
-      "language": "romanian"
+      "language": "romanian",
+      "cc": "RO",
+      "state": ""
     },
     {
       "uuid": "9ae4d103-00d8-4989-a4bd-6b329c894842",
@@ -880,7 +1144,9 @@
       "url": "https://ec3.yesstreaming.net:3685/stream",
       "codec": "MP3",
       "bitrate": 64,
-      "language": ""
+      "language": "",
+      "cc": "GB",
+      "state": ""
     }
   ],
   "lofi": [
@@ -890,7 +1156,9 @@
       "url": "https://listen.reyfm.de/lofi_320kbps.mp3",
       "codec": "MP3",
       "bitrate": 320,
-      "language": ""
+      "language": "",
+      "cc": "DE",
+      "state": ""
     },
     {
       "uuid": "ab9697c4-f1cf-48bc-b4d8-4d15ad5618fa",
@@ -898,7 +1166,9 @@
       "url": "https://radio.nia.nc/radio/8020/lofi-hq-stream.aac",
       "codec": "AAC",
       "bitrate": 128,
-      "language": "french"
+      "language": "french",
+      "cc": "NC",
+      "state": ""
     },
     {
       "uuid": "56b9be45-1211-4286-815d-56c3fec0ad8d",
@@ -906,7 +1176,9 @@
       "url": "https://listen.reyfm.de/lofi_64kbps.mp3",
       "codec": "AAC",
       "bitrate": 64,
-      "language": ""
+      "language": "",
+      "cc": "DE",
+      "state": ""
     },
     {
       "uuid": "37404e52-c3de-497d-b528-8a7ea897f266",
@@ -914,7 +1186,9 @@
       "url": "https://das-sa39.cdnstream1.com/5582_128",
       "codec": "MP3",
       "bitrate": 128,
-      "language": "english"
+      "language": "english",
+      "cc": "US",
+      "state": ""
     },
     {
       "uuid": "658d23e7-8a2e-4221-a8f0-cb4b7e406b8f",
@@ -922,7 +1196,9 @@
       "url": "https://streaming.hotmixradio.com/hotmix-lofi-en-mp3?provider=radiobrowser",
       "codec": "MP3",
       "bitrate": 128,
-      "language": ""
+      "language": "",
+      "cc": "FR",
+      "state": ""
     },
     {
       "uuid": "49aedf08-6425-4491-a96c-f598e29aaf00",
@@ -930,7 +1206,9 @@
       "url": "https://radio.cliamp.stream/lofi/stream",
       "codec": "MP3",
       "bitrate": 128,
-      "language": ""
+      "language": "",
+      "cc": "NO",
+      "state": ""
     },
     {
       "uuid": "6b2eafdd-ce30-4e3c-b25b-161b546aa2f3",
@@ -938,7 +1216,11 @@
       "url": "https://das-edge16-live365-dal02.cdnstream.com/a24494",
       "codec": "MP3",
       "bitrate": 128,
-      "language": "english"
+      "language": "english",
+      "cc": "US",
+      "state": "Texas",
+      "lat": 29.29,
+      "lng": -94.81
     },
     {
       "uuid": "a7c9d8fc-2100-42f3-a08b-2e8469966b62",
@@ -946,7 +1228,9 @@
       "url": "https://live.hunter.fm/lofi_high",
       "codec": "MP3",
       "bitrate": 128,
-      "language": ""
+      "language": "",
+      "cc": "BR",
+      "state": ""
     }
   ]
 }

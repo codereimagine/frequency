@@ -38,13 +38,15 @@ body { display: flex; justify-content: center; align-items: flex-start; font-fam
 .fq-scale { position: relative; padding: 10px 12px 8px; border-radius: 10px; background: #050605; border: 5px solid #161917; overflow: hidden; }
 .fq-row { position: relative; height: 33px; }
 .fq-nums { display: flex; justify-content: space-between; padding: 0 2px 0 52px; font-family: 'VT323', monospace; font-size: 19px; line-height: 20px; }
+.fq-nums span { display: inline-block; height: 20px; line-height: 20px; }   /* same box in either font: no shift when VT323 arrives */
 .fq-rule { position: absolute; left: 52px; right: 2px; top: 22px; height: 2px; }
 .fq-bandname { position: absolute; left: 0; top: 4px; font-size: 12px; font-weight: 700; letter-spacing: 1px; }
 .fq-bandname.long { font-size: 11px; letter-spacing: 0; }
 .fq-needle { position: absolute; top: 4px; bottom: 34px; width: 3px; margin-left: -1px; background: #ff3b2f; box-shadow: 0 0 6px #ff3b2f, 0 0 16px #ff3b2f; transition: left .12s linear; }
+/* fixed line heights: the readout is the same height in the fallback font and in VT323, so nothing below jumps when the font arrives (layout shift) */
 .fq-readout { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-top: 4px; padding-top: 6px; border-top: 1px solid #1e2420; font-family: 'VT323', monospace; }
-.fq-station { font-size: 22px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
-.fq-status { font-size: 17px; color: #9aa59c; white-space: nowrap; }
+.fq-station { font-size: 22px; line-height: 22px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.fq-status { font-size: 17px; line-height: 17px; color: #9aa59c; white-space: nowrap; }
 
 .fq-knob { position: relative; width: 290px; height: 290px; align-self: center; flex: none; }
 /* short visible height (browser bars showing): tighter rows and gaps first, so the knob shrinks less (2026-12-27) */
@@ -70,7 +72,7 @@ body { display: flex; justify-content: center; align-items: flex-start; font-fam
 .fq-grille span { height: 3px; border-radius: 2px; background: #d9dde0; opacity: .85; }
 .fq-footer { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 4px; background: #161917; font-size: 11px; font-weight: 700; letter-spacing: 2px; color: #cfd5cc; }
 /* footer scroller (2026-12-27): place · language · local time · signal, one LED line */
-.fq-scroll { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; font-family: 'VT323', monospace; font-size: 19px; font-weight: 400; letter-spacing: 1px; color: #ffb347; text-shadow: 0 0 6px rgba(255,179,71,.7);
+.fq-scroll { flex: 1; min-width: 0; line-height: 22px; overflow: hidden; white-space: nowrap; font-family: 'VT323', monospace; font-size: 19px; font-weight: 400; letter-spacing: 1px; color: #ffb347; text-shadow: 0 0 6px rgba(255,179,71,.7);
   mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
 .fq-scroll-run { display: inline-block; animation: fq-marquee linear infinite; will-change: transform; }
 .fq-scroll-still { display: inline-block; padding-left: 8px; }

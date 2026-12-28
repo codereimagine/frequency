@@ -73,8 +73,7 @@ body { display: flex; justify-content: center; align-items: flex-start; font-fam
 .fq-scroll-still { display: inline-block; padding-left: 8px; }
 @keyframes fq-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .fq-scroll-run { animation: none; } }
-/* the band switch hint, under ON AIR */
-.fq-lamp { position: relative; }
-.fq-tapnote { position: absolute; right: 0; top: calc(100% + 6px); white-space: nowrap; font-size: 11px; font-weight: 700; letter-spacing: .5px; color: #161917; pointer-events: none; }
+/* the band switch hint, right after the 1·2·3 marks */
+.fq-tapnote { position: absolute; left: calc(100% + 2px); bottom: 0; white-space: nowrap; font-size: 11px; line-height: 12px; font-weight: 700; letter-spacing: .5px; color: #161917; pointer-events: none; }
 
 @media (prefers-reduced-motion: reduce) { .fq-needle, .fq-band-knob, .fq-meter line { transition: none; } }

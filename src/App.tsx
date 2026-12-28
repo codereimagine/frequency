@@ -240,11 +240,11 @@ export default function App() {
             <button type="button" className="fq-band" onClick={flipBand} aria-label={`Band set ${setIdx + 1} of 3`}>
               <span className="fq-band-knob" style={{ transform: `rotate(${(setIdx - 1) * 45}deg)` }} />
             </button>
+            <span className="fq-tapnote" aria-hidden="true">◂ TAP TO SWITCH</span>
           </span>
           <div className="fq-lamp">
             <span className="fq-lamp-dot" style={{ background: onAir ? '#ff3b2f' : '#4a524c', boxShadow: `0 0 8px ${onAir ? '#ff3b2f' : '#4a524c'}` }} />
             <span className="fq-lamp-word">{onAir ? 'ON AIR' : 'STANDBY'}</span>
-            <span className="fq-tapnote" aria-hidden="true">◂ TAP TO SWITCH</span>
           </div>
         </div>
 

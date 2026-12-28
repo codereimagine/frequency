@@ -45,6 +45,14 @@ describe('the scroller line', () => {
     const s = { countrycode: '', state: '', language: 'spanish,english', codec: 'AAC+', bitrate: 0 };
     expect(tickerText(s, NOON_LONDON)).toBe('● SPANISH · AAC+ 128K');
   });
+  it('never throws on bad directory data (out-of-range coordinates, wrong types)', () => {
+    expect(zoneFor('XX', 500)).toBeNull();
+    expect(zoneFor('US', Number.NaN)).toBe('America/New_York');
+    const bad = { countrycode: 42 as unknown as string, state: {} as unknown as string, geo_long: 900, geo_lat: -400, language: null as unknown as string, codec: 'MP3', bitrate: 128 };
+    expect(() => tickerText(bad, NOON_LONDON)).not.toThrow();
+    expect(tickerText({ countrycode: 'ZZ', state: '', geo_long: 999, language: '', codec: 'MP3', bitrate: 128 }, NOON_LONDON)).toBe('● ZZ · MP3 128K');
+  });
+
   it('day shows a sun', () => {
     const s = { countrycode: 'GB', state: '', language: '', codec: 'MP3', bitrate: 128 };
     expect(tickerText(s, NOON_LONDON)).toBe('● UK · ☀ 12:00 PM · MP3 128K');

@@ -30,9 +30,14 @@ const SPLIT: Record<string, [number, string][]> = {
   MX: [[-106, 'America/Tijuana'], [Infinity, 'America/Mexico_City']],
 };
 
+const str = (v: unknown): string => (typeof v === 'string' ? v : '');
+const inRange = (v: unknown, lim: number): v is number => typeof v === 'number' && Number.isFinite(v) && Math.abs(v) <= lim;
+
+// Directory data is untrusted: anything malformed is ignored, never thrown on.
 export function zoneFor(cc: string, lng?: number | null, lat?: number | null): string | null {
-  const c = (cc || '').toUpperCase();
-  const hasLng = typeof lng === 'number' && Number.isFinite(lng);
+  const c = str(cc).toUpperCase();
+  const hasLng = inRange(lng, 180);
+  if (!inRange(lat, 90)) lat = null;
   if (c === 'US' && hasLng && typeof lat === 'number') {
     if (lat < 23 && lng! < -150) return 'Pacific/Honolulu';
     if (lat > 51 && lng! < -130) return 'America/Anchorage';
@@ -52,25 +57,25 @@ export function clockAt(zone: string, now: Date): { time: string; night: boolean
 const clip = (s: string, n: number) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
 
 export function placeLabel(cc: string, state: string): string {
-  const c = (cc || '').toUpperCase();
+  const c = str(cc).toUpperCase().slice(0, 3);
   if (!c) return '';
   const country = c === 'GB' ? 'UK' : c;
-  const st = (state || '').trim().toUpperCase();
+  const st = str(state).trim().toUpperCase();
   return st ? `${clip(st, 15)}, ${country}` : country;
 }
 
 export interface WhereFields { countrycode?: string; state?: string; geo_lat?: number | null; geo_long?: number | null; language: string; codec: string; bitrate: number }
 
 export function tickerParts(s: WhereFields, now: Date): string[] {
-  const cc = s.countrycode ?? '';
+  const cc = str(s.countrycode);
   const parts: string[] = [];
   const place = placeLabel(cc, s.state ?? '');
   if (place) parts.push(place);
-  const lang = (s.language || '').split(',')[0].trim().toUpperCase();
+  const lang = str(s.language).split(',')[0].trim().toUpperCase().slice(0, 16);
   if (lang) parts.push(lang);
   const zone = cc ? zoneFor(cc, s.geo_long, s.geo_lat) : null;
-  if (zone) { const c = clockAt(zone, now); parts.push(`${c.night ? '☾' : '☀'} ${c.time}`); }
-  parts.push(`${s.codec} ${s.bitrate > 0 ? s.bitrate : 128}K`);
+  if (zone) { try { const c = clockAt(zone, now); parts.push(`${c.night ? '☾' : '☀'} ${c.time}`); } catch { /* unknown zone on this device: skip the time */ } }
+  parts.push(`${str(s.codec).slice(0, 6)} ${inRange(s.bitrate, 10000) && s.bitrate > 0 ? Math.round(s.bitrate) : 128}K`);
   return parts;
 }
 

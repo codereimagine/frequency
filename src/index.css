@@ -47,6 +47,8 @@ body { display: flex; justify-content: center; align-items: flex-start; font-fam
 .fq-status { font-size: 17px; color: #9aa59c; white-space: nowrap; }
 
 .fq-knob { position: relative; width: 290px; height: 290px; align-self: center; flex: none; }
+/* short visible height (browser bars showing): tighter rows and gaps first, so the knob shrinks less (2026-12-27) */
+@media (max-height: 820px) { .fq-console { gap: 8px; padding-top: 12px; } .fq-row { height: 26px; } .fq-rule { top: 21px; } }
 .fq-abs { position: absolute; inset: 0; }
 .fq-nopoint { pointer-events: none; }
 .fq-dial { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; touch-action: none; cursor: grab; }

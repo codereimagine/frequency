@@ -96,6 +96,25 @@ export default function App() {
 
   // ── the audio engine (P3): the dial drives one audio element ──
   const [engineState, setEngineState] = useState<EngineState>('idle');
+  // fit the whole radio on screen: when the visible height is short (browser bars showing), the knob
+  // shrinks as one piece (zoom keeps its proportions) just enough; tall screens keep it at full size.
+  const cabRef = useRef<HTMLElement>(null);
+  const [fit, setFit] = useState(1);
+  useEffect(() => {
+    const KNOB = 290, GRILLE_MIN = 28;
+    const measure = () => {
+      const cab = cabRef.current; if (!cab) return;
+      const knob = cab.querySelector('.fq-knob')?.getBoundingClientRect().height ?? KNOB;
+      const grille = cab.querySelector('.fq-grille')?.getBoundingClientRect().height ?? GRILLE_MIN;
+      const vh = window.visualViewport?.height ?? window.innerHeight;
+      const rest = cab.scrollHeight - knob - (grille - GRILLE_MIN);   // everything but the knob, grille at its minimum
+      const k = Math.min(1, Math.max(0.75, (vh - rest) / KNOB));   // floor: PLAY stays ~39px, still easy to tap
+      setFit((old) => (Math.abs(old - k) > 0.005 ? k : old));
+    };
+    const raf = requestAnimationFrame(measure);
+    addEventListener('resize', measure); window.visualViewport?.addEventListener('resize', measure);
+    return () => { cancelAnimationFrame(raf); removeEventListener('resize', measure); window.visualViewport?.removeEventListener('resize', measure); };
+  }, []);
   const [now, setNow] = useState(() => new Date());
   const [tick, setTick] = useState(0);
   useEffect(() => {
@@ -226,7 +245,7 @@ export default function App() {
   });
 
   return (
-    <main className="fq-cabinet">
+    <main className="fq-cabinet" ref={cabRef}>
       <div className="fq-console fq-hammer">
         <span className="fq-screw tl" /><span className="fq-screw tr" /><span className="fq-screw bl" /><span className="fq-screw br" />
 
@@ -265,7 +284,7 @@ export default function App() {
           </div>
         </div>
 
-        <div className="fq-knob">
+        <div className="fq-knob" style={{ zoom: fit }}>
           <svg width="290" height="290" viewBox="0 0 342 342" aria-hidden="true" className="fq-abs">
             <circle cx="171" cy="171" r="171" fill="#161917" />
             <circle cx="171" cy="171" r="146" fill="#050605" />

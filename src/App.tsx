@@ -270,7 +270,7 @@ export default function App() {
         <div className="fq-scale">
           {set.map((b, bi) => (
             <div key={b.id} className="fq-row" style={{ opacity: bi === ch.band ? 1 : 0.28 }}>
-              <div className="fq-nums" style={{ color: b.color, textShadow: `0 0 4px ${b.color}, 0 0 12px ${b.color}` }}>
+              <div className="fq-nums" style={{ color: b.color, textShadow: `0 0 1px #000, 0 0 10px ${b.color}88` }}>
                 {b.nums.map((x) => <span key={x}>{x}</span>)}
               </div>
               <div className="fq-rule" style={{ background: b.color, boxShadow: `0 0 6px ${b.color}, 0 0 14px ${b.color}` }} />

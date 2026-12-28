@@ -14,7 +14,7 @@ const sound = createDialSound();
 const audioEl = typeof Audio === 'function' ? new Audio() : null;
 if (audioEl) audioEl.preload = 'none';
 // The engine and lock-screen controls live outside React; the dial plugs its handlers in here.
-const dial = { skip: () => {}, setPlaying: (_on: boolean) => {}, setState: (_s: EngineState) => {} };
+const dial: { skip(): void; setPlaying(on: boolean): void; setState(s: EngineState): void } = { skip() {}, setPlaying() {}, setState() {} };
 const engine = audioEl && createEngine(
   { audio: audioEl, staticOn: sound.staticOn, staticOff: sound.staticOff },
   { onSkip: () => dial.skip(), onState: (s) => dial.setState(s) },

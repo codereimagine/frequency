@@ -29,11 +29,13 @@
     "vite-plugin-pwa": "^2.0.0",
     "vitest": "^5.1.0"
   },
-  "description": "frequency — open-source internet radio on a moonshot-era dial. Local-first: favourites and settings stay on the device.",
+  "description": "frequency \u2014 open-source internet radio on a moonshot-era dial. Local-first: favourites and settings stay on the device.",
   "overrides": {
-    "glob": "14.0.3",
-    "minimatch@^10.0.0": "11.0.3",
+    "glob": "15.0.17",
+    "minimatch@^10.0.0": "11.0.28",
     "@trickfilm400/rollup-plugin-off-main-thread": "4.0.0",
-    "deepmerge": "4.1.2"
+    "deepmerge": "4.1.2",
+    "minimatch": "11.0.28",
+    "terser": "5.51.3"
   }
 }

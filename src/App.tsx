@@ -6,6 +6,7 @@ import { createDialSound } from './dial/sound';
 import { kv, useBands } from './dial/useBands';
 import { phoneLanguage } from './data/source';
 import type { Station } from './data/stations';
+import { tickerParts } from './data/where';
 import { createEngine, type EngineState } from './audio/engine';
 import { bindMediaSession, type MediaSessionLike } from './audio/media';
 
@@ -25,6 +26,7 @@ const media = bindMediaSession(
 );
 /** Deterministic jitter for the static look (changes with each animation tick, not on every render). */
 const noise = (t: number, k: number) => (hash32(`${t}:${k}`) % 1000) / 1000 - 0.5;
+const GAP = '\u00a0\u00a0\u00a0\u00a0';
 const reducedMotion = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // static SVG geometry (computed once)
@@ -51,7 +53,6 @@ export default function App() {
   const [tuning, setTuning] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [t, setT] = useState(0);
-  const [favCount, setFavCount] = useState(0);
   const lastA = useRef(0);
   const vel = useRef(0);                            // deg per ms, for momentum
   const lastMove = useRef(0);
@@ -63,9 +64,8 @@ export default function App() {
   const band = set[ch.band];
   const station = channels[idx];
 
-  // remember the band set and read favourites from the device
+  // remember the band set
   useEffect(() => { void kv().get('bandSet').then((v) => { if (typeof v === 'number' && v >= 0 && v < 3) setSetIdx(v); }).catch(() => {}); }, []);
-  useEffect(() => { void kv().get('favourites').then((v) => setFavCount(Array.isArray(v) ? v.length : 0)).catch(() => {}); }, []);
 
   // open the audio device while idle, not on the first touch
   useEffect(() => {
@@ -96,6 +96,13 @@ export default function App() {
 
   // ── the audio engine (P3): the dial drives one audio element ──
   const [engineState, setEngineState] = useState<EngineState>('idle');
+  const [now, setNow] = useState(() => new Date());
+  const [tick, setTick] = useState(0);
+  useEffect(() => {
+    const clock = setInterval(() => setNow(new Date()), 30000);
+    const cycle = reducedMotion() ? setInterval(() => setTick((x) => x + 1), 4000) : 0;
+    return () => { clearInterval(clock); if (cycle) clearInterval(cycle); };
+  }, []);
   const [online, setOnline] = useState(() => typeof navigator === 'undefined' || navigator.onLine !== false);
   useEffect(() => {
     dial.skip = () => snapTo((idx + 1) % n);
@@ -203,6 +210,11 @@ export default function App() {
   const name = tuning ? 'static . . .' : station ? station.name : loading ? 'searching . . .' : 'no signal';
   const needlePos = ch.of > 1 ? ch.pos / (ch.of - 1) : 0;
 
+  // footer scroller: where the station is, its local time, its signal (2026-12-27)
+  const ticker = station ? tickerParts(station, now) : ['NO SIGNAL'];
+  const line = `● ${ticker.join(' · ')}`;
+  const still = reducedMotion();
+
   const dots = set.map((b, bi) => {
     let d = '';
     const start = counts.slice(0, bi).reduce((a, c) => a + c, 0);
@@ -232,6 +244,7 @@ export default function App() {
           <div className="fq-lamp">
             <span className="fq-lamp-dot" style={{ background: onAir ? '#ff3b2f' : '#4a524c', boxShadow: `0 0 8px ${onAir ? '#ff3b2f' : '#4a524c'}` }} />
             <span className="fq-lamp-word">{onAir ? 'ON AIR' : 'STANDBY'}</span>
+            <span className="fq-tapnote" aria-hidden="true">◂ TAP TO SWITCH</span>
           </div>
         </div>
 
@@ -315,7 +328,14 @@ export default function App() {
 
         <div className="fq-grille" aria-hidden="true"><span /><span /><span /></div>
 
-        <div className="fq-footer"><span>FAV ★ {favCount}</span><span>DATA · ON DEVICE</span><span>HTTPS</span></div>
+        <div className="fq-footer">
+          <span className="fq-scroll" role="status" aria-label={ticker.join(', ')}>
+            {still
+              ? <span className="fq-scroll-still" aria-hidden="true">● {ticker[tick % ticker.length]}</span>
+              : <span className="fq-scroll-run" aria-hidden="true" style={{ animationDuration: `${Math.max(10, line.length * 0.3)}s` }}>{line}{GAP}{line}{GAP}</span>}
+          </span>
+          <span>HTTPS</span>
+        </div>
       </div>
     </main>
   );

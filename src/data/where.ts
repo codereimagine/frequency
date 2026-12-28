@@ -61,7 +61,7 @@ export function placeLabel(cc: string, state: string): string {
 
 export interface WhereFields { countrycode?: string; state?: string; geo_lat?: number | null; geo_long?: number | null; language: string; codec: string; bitrate: number }
 
-export function tickerText(s: WhereFields, now: Date): string {
+export function tickerParts(s: WhereFields, now: Date): string[] {
   const cc = s.countrycode ?? '';
   const parts: string[] = [];
   const place = placeLabel(cc, s.state ?? '');
@@ -71,5 +71,7 @@ export function tickerText(s: WhereFields, now: Date): string {
   const zone = cc ? zoneFor(cc, s.geo_long, s.geo_lat) : null;
   if (zone) { const c = clockAt(zone, now); parts.push(`${c.night ? '☾' : '☀'} ${c.time}`); }
   parts.push(`${s.codec} ${s.bitrate > 0 ? s.bitrate : 128}K`);
-  return `● ${parts.join(' · ')}`;
+  return parts;
 }
+
+export const tickerText = (s: WhereFields, now: Date): string => `● ${tickerParts(s, now).join(' · ')}`;
